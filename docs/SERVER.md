@@ -4,25 +4,35 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.0**, supplied with multiplayer client **0.4.0** and Manager **0.1.37**. Update both client and server together.
+The current bundled dedicated server is **0.4.1**, supplied with multiplayer client **0.4.1** and Manager **0.1.38**. Update both client and server together.
 
-> **Breaking change in 0.4.0:** Existing multiplayer world saves from earlier versions are NOT compatible. Back up the entire old world folder and start a fresh world using the 0.4.0 server. Do not reuse old multiplayer persistence databases. All players and servers must use matching 0.4.0 versions.
+> **Upgrading:** Existing 0.4.0 multiplayer worlds can be retained when updating to 0.4.1. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
-## Clean server installation for 0.4.0
+## Clean server installation (upgrading from before 0.4.0)
 
-For existing server owners, uninstalling and reinstalling the dedicated server is the recommended route to a clean 0.4.0 installation.
+Only servers upgrading from before 0.4.0 require fresh worlds. For those servers, uninstalling and reinstalling is the recommended clean installation route. Existing 0.4.0 servers can use UPDATE SERVER instead.
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.37, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.38, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.0 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.0 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.1 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.1 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
 
-### Server-side simulation in 0.4.0
+### Stability improvements in 0.4.1
+
+- Fixed native printer recipe submission and cancellation by resolving missing recipe package information using the game's existing resolver.
+- Native block health and weld values are preserved independently during blueprint import and client checkpoint replay.
+- Rejected world operations display a native not-saved notification instead of deliberately disconnecting the client.
+- Incomplete mining captures remain pending; unsupported extraction is isolated rather than terminating the factory worker or preventing server startup.
+- Genuine disconnections during gameplay display a native quest-style local-only notification and leave the world playable for local backup.
+
+Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. The vehicle physics leasing system has not been changed. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
+
+### Server-side simulation (introduced in 0.4.0)
 
 Shared manufacturing, resource extraction and electrical simulation run on the dedicated server, independently of the networking loop. Factory and electrical state are prepared at startup wherever saved data permits; simulation time pauses when no players are connected. Shared inventories are available to players without exclusive machine simulation ownership. Native vehicle physics leasing remains in place.
 
@@ -76,7 +86,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For 0.4.0, use fresh bundled templates, not previously played multiplayer copies. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.0 worlds can continue on 0.4.1. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
@@ -88,7 +98,7 @@ Select a world under **SERVER → SAVE WORLD**, click **SAVE SETTINGS**, then la
 
 ## Using your own world
 
-Use a newly created vanilla single-player world for 0.4.0. Do not import an earlier multiplayer world or its persistence databases.
+For a new custom world, use a newly created vanilla single-player world. Do not import pre-0.4.0 multiplayer worlds or their persistence databases. Existing 0.4.0 server worlds can be retained.
 
 1. Launch the original **Planet Nomads**.
 2. Create a new single-player game or custom single-player world.
@@ -129,6 +139,10 @@ Click **SAVE SETTINGS** when finished. Restart the server to load the saved sett
 ## World backups
 
 Back up the entire selected world folder (for restoration using its matching server version), including `_main.db`, `_working.db` and all multiplayer persistence databases, before updating or changing game modes. The multiplayer databases store construction, containers, drops, electricity, environment, players, technology, quest progression, tree destruction and restoration, and shared object state. Preserve all of them, including plant and item spawner records. Copying only the two native databases is appropriate for importing a newly created single-player world, not for preserving or migrating an existing multiplayer world. Backups from earlier multiplayer versions are not compatible with 0.4.0.
+
+### Client-side recovery is not a server backup
+
+A disconnected client may save its local world or export constructions with the Replicator for printing after reconnecting. These local saves lack the complete authoritative server databases and must not replace the server world. Use the Manager's world backup functionality for server recovery. See [blueprint recovery](BLUEPRINTS.md#recovering-constructions-after-a-disconnection).
 
 ## Allowing friends to connect
 
