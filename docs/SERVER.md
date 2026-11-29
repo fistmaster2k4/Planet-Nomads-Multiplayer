@@ -8,6 +8,20 @@ The current bundled dedicated server is **0.4.0**, supplied with multiplayer cli
 
 > **Breaking change in 0.4.0:** Existing multiplayer world saves from earlier versions are NOT compatible. Back up the entire old world folder and start a fresh world using the 0.4.0 server. Do not reuse old multiplayer persistence databases. All players and servers must use matching 0.4.0 versions.
 
+## Clean server installation for 0.4.0
+
+For existing server owners, uninstalling and reinstalling the dedicated server is the recommended route to a clean 0.4.0 installation.
+
+1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
+2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
+3. In Multiplayer Manager 0.1.37, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
+5. Select **INSTALL SERVER** to install 0.4.0 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.0 before connecting.
+7. Launch the server normally.
+
+**Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
+
 ### Server-side simulation in 0.4.0
 
 Shared manufacturing, resource extraction and electrical simulation run on the dedicated server, independently of the networking loop. Factory and electrical state are prepared at startup wherever saved data permits; simulation time pauses when no players are connected. Shared inventories are available to players without exclusive machine simulation ownership. Native vehicle physics leasing remains in place.
