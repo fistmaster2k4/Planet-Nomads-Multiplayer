@@ -12,11 +12,42 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.36** |
-| Multiplayer client mod | **0.3.71** |
-| Dedicated server | **0.3.71** |
+| Multiplayer Manager | **0.1.37** |
+| Multiplayer client mod | **0.4.0** |
+| Dedicated server | **0.4.0** |
 
-## What's new in 0.3.71
+## What's new in 0.4.0
+
+### Server-side manufacturing and electricity
+
+- The dedicated server now handles shared manufacturing, resource extraction and electrical simulation, reducing client workload.
+- Containers and production interfaces open substantially faster. Players can access shared inventories without taking ownership of machine simulation.
+- Factory processing runs independently of networking; world initialisation takes place at server startup wherever saved data permits. Simulation pauses when the server is empty.
+- Creative-mode infinite generator fuel is supported, including printed blueprints. Native vehicle physics leasing is retained.
+
+### Faster, more reliable blueprint printing
+
+- Printed constructions are uploaded as complete native construction data and registered in a batched operation, rather than individual block placements.
+- Electrical and pipe links, child grids, machine settings, custom names and action keybindings are retained.
+- Complete registration avoids partially persisted constructions on failure. Large flying bases became operational within approximately 20 seconds in gameplay testing (actual times vary).
+- Addresses the slow blueprint registration and construction loss reported in [#50](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/50).
+
+### Joining and quality of life
+
+- World audio remains muted until the player enters the visible, playable world.
+- Build Vision defaults to off when joining.
+- Retains the 0.3.71 loading readiness deadline of 300 seconds and 360-second loading inactivity allowance, returning to 20 seconds after activation.
+- Separate server simulation diagnostics with rolling log retention.
+
+**Known issue:** Rapidly toggling electrical switches may occasionally desynchronise connected devices.
+
+Special thanks to **Cuddly-Robot** for extensive gameplay testing and blueprint bug reporting.
+
+**Manager 0.1.37 includes client and dedicated server 0.4.0.** The standalone client also requires a matching 0.4.0 server.
+
+> **Breaking change in 0.4.0:** Existing multiplayer world saves from earlier versions are NOT compatible. Back up the entire old world folder and start a fresh world using the 0.4.0 server. Do not reuse old multiplayer persistence databases. All players and servers must use matching 0.4.0 versions.
+
+## Previous release: 0.3.71
 
 ### Connection reliability and diagnostics
 
@@ -51,7 +82,7 @@ These changes give slower clients more time to initialise larger worlds and help
 
 - Corrected winch, shackle and plant pot welding thresholds to match native game behaviour.
 - Fixed plant maturity and harvesting availability by using the running authoritative world clock rather than a cleared loading-time clock replica.
-- Existing multiplayer worlds can be upgraded without a world reset or deleting persistence databases. Back up the entire world folder before updating.
+- For the historical 0.3.69 update, existing worlds could be upgraded without a reset. This does not apply to 0.4.0.
 
 **Manager 0.1.35 includes matching multiplayer client and dedicated server 0.3.69.** Update both components together; use the matching 0.3.69 standalone client when installing manually.
 
@@ -146,7 +177,7 @@ It unlocks alongside the **Nuclear Generator** and requires substantial electric
 
 Constructions printed with the game's native **Replicator**, including locally saved and Steam Workshop blueprints, are registered with the dedicated server and remain in the world after reconnecting. Printed vehicles and structures retain their child grids, suspension, electrical connections and component settings. Steam players can print Workshop vehicles that GOG players can see and use.
 
-> Newly printed constructions may take a short time to settle before becoming interactive.
+> In this older release, newly printed constructions could take a short time to settle before becoming interactive.
 
 ### Manager 0.1.30
 
@@ -202,7 +233,7 @@ Available from the beginning of multiplayer survival, the Biomass Stove is a sel
 
 The Manager provides independent client and dedicated-server installation and update controls, plus per-world gameplay settings. It recognises managed files changed outside the Manager and supports updating either component separately. See [Manager controls](docs/MANAGER.md) and [starter worlds](docs/SERVER.md#included-starter-worlds).
 
-> **Important:** Existing multiplayer worlds can be upgraded to 0.3.71 without resetting the world or deleting its persistence databases. Back up the entire world folder before updating. Compatibility with substantially older builds is not guaranteed.
+> **Breaking change in 0.4.0:** Existing multiplayer world saves from earlier versions are NOT compatible. Back up the entire old world folder and start a fresh world using the 0.4.0 server. Do not reuse old multiplayer persistence databases. All players and servers must use matching 0.4.0 versions.
 
 ## Multiplayer features
 
