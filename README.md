@@ -31,6 +31,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 - Electrical and pipe links, child grids, machine settings, custom names and action keybindings are retained.
 - Complete registration avoids partially persisted constructions on failure. Large flying bases became operational within approximately 20 seconds in gameplay testing (actual times vary).
 - Addresses the slow blueprint registration and construction loss reported in [#50](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/50).
+<p align="center">
+<img width="960" height="540" alt="20261129041018_1" src="https://github.com/user-attachments/assets/9ac8029c-1290-4c82-8a70-a1ed7c700a13" />
+</p>
 
 ### Joining and quality of life
 
