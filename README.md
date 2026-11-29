@@ -12,11 +12,21 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.38** |
-| Multiplayer client mod | **0.4.1** |
-| Dedicated server | **0.4.1** |
+| Multiplayer Manager | **0.1.39** |
+| Multiplayer client mod | **0.4.2** |
+| Dedicated server | **0.4.2** |
 
-## What's new in 0.4.1
+## What's new in 0.4.2
+
+A maintenance release addressing unexpected cockpit ejections during vehicle travel ([#57](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/57)).
+
+- Driver physics authority remains with the seated, connected driver until they exit, disconnect, the cockpit is destroyed or the server explicitly revokes authority.
+- Transient physics lease acknowledgement delays no longer forcibly eject the driver.
+- Driven cockpits take priority over passenger cockpits; proximity-based leasing for unoccupied vehicles and native physics synchronisation are retained.
+
+Rover travel involving tree collisions and wildlife encounters was tested without the previously observed ejections. Two-player rover testing confirmed that passenger cockpits do not override the driver's authority. Further gameplay reports are welcome.
+
+## Previous release: 0.4.1
 
 A gameplay and stability maintenance release addressing issues reported after the 0.4.0 milestone.
 
@@ -28,19 +38,21 @@ A gameplay and stability maintenance release addressing issues reported after th
 
 ### Gameplay testing and known issues
 
-Survival manufacturing, inventory transfers, construction, resource gathering, respawning and vehicle operation have been exercised. In the latest 0.4.1 gameplay session, multiple large vehicle blueprints were printed and operated, including Bug MkIII flight at approximately 300 km/h, without observed disconnections or errors. This does not establish that all earlier intermittent failures are resolved.
+Survival manufacturing, inventory transfers, construction, resource gathering, respawning and vehicle operation have been exercised. In the 0.4.1 gameplay session, multiple large vehicle blueprints were printed and operated, including Bug MkIII flight at approximately 300 km/h, without observed disconnections or errors. This does not establish that all earlier intermittent failures are resolved.
 
-Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. The vehicle physics leasing system has not been changed. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
+Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
 
 Rapidly toggling electrical switches may still occasionally desynchronise connected devices. Thanks to **Cuddly-Robot** for detailed testing and reports, particularly [#54](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/54).
 
-**Manager 0.1.38 includes matching multiplayer client and dedicated server 0.4.1.**
+**Manager 0.1.38 included matching multiplayer client and dedicated server 0.4.1.**
 
-> **Upgrading:** Existing 0.4.0 multiplayer worlds can be retained when updating to 0.4.1. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.39 includes matching multiplayer client and dedicated server 0.4.2.**
+
+> **Upgrading:** Existing 0.4.0 and 0.4.1 multiplayer worlds can be retained when updating to 0.4.2. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.1 displays a native quest-style notification warning that further progress is local and will not be saved to the server. The loaded world remains playable locally.
+If a live multiplayer connection is lost, 0.4.2 displays a native quest-style notification warning that further progress is local and will not be saved to the server. The loaded world remains playable locally.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -53,7 +65,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.1 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.2 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
@@ -276,7 +288,7 @@ Available from the beginning of multiplayer survival, the Biomass Stove is a sel
 
 The Manager provides independent client and dedicated-server installation and update controls, plus per-world gameplay settings. It recognises managed files changed outside the Manager and supports updating either component separately. See [Manager controls](docs/MANAGER.md) and [starter worlds](docs/SERVER.md#included-starter-worlds).
 
-> **Upgrading:** Existing 0.4.0 multiplayer worlds can be retained when updating to 0.4.1. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.0 and 0.4.1 multiplayer worlds can be retained when updating to 0.4.2. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Multiplayer features
 
