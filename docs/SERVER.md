@@ -4,25 +4,33 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.1**, supplied with multiplayer client **0.4.1** and Manager **0.1.38**. Update both client and server together.
+The current bundled dedicated server is **0.4.2**, supplied with multiplayer client **0.4.2** and Manager **0.1.39**. Update both client and server together.
 
-> **Upgrading:** Existing 0.4.0 multiplayer worlds can be retained when updating to 0.4.1. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.0 and 0.4.1 multiplayer worlds can be retained when updating to 0.4.2. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
-Only servers upgrading from before 0.4.0 require fresh worlds. For those servers, uninstalling and reinstalling is the recommended clean installation route. Existing 0.4.0 servers can use UPDATE SERVER instead.
+Only servers upgrading from before 0.4.0 require fresh worlds. For those servers, uninstalling and reinstalling is the recommended clean installation route. Existing 0.4.0 and 0.4.1 servers can use UPDATE SERVER instead.
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.38, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.39, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.1 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.1 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.2 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.2 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
 
-### Stability improvements in 0.4.1
+### Vehicle authority and cockpit stability in 0.4.2
+
+- Driver physics authority remains with the seated, connected driver until they exit, disconnect, the cockpit is destroyed or the server explicitly revokes authority.
+- Transient physics lease acknowledgement delays no longer forcibly eject the driver.
+- Driven cockpits take priority over passenger cockpits; proximity-based leasing for unoccupied vehicles and native physics synchronisation are retained.
+
+See [issue #57](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/57).
+
+### Stability improvements introduced in 0.4.1
 
 - Fixed native printer recipe submission and cancellation by resolving missing recipe package information using the game's existing resolver.
 - Native block health and weld values are preserved independently during blueprint import and client checkpoint replay.
@@ -30,7 +38,7 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 - Incomplete mining captures remain pending; unsupported extraction is isolated rather than terminating the factory worker or preventing server startup.
 - Genuine disconnections during gameplay display a native quest-style local-only notification and leave the world playable for local backup.
 
-Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. The vehicle physics leasing system has not been changed. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
+Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
 
 ### Server-side simulation (introduced in 0.4.0)
 
@@ -86,7 +94,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.0 worlds can continue on 0.4.1. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.0 and 0.4.1 worlds can continue on 0.4.2. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
@@ -98,7 +106,7 @@ Select a world under **SERVER → SAVE WORLD**, click **SAVE SETTINGS**, then la
 
 ## Using your own world
 
-For a new custom world, use a newly created vanilla single-player world. Do not import pre-0.4.0 multiplayer worlds or their persistence databases. Existing 0.4.0 server worlds can be retained.
+For a new custom world, use a newly created vanilla single-player world. Do not import pre-0.4.0 multiplayer worlds or their persistence databases. Existing 0.4.0 and 0.4.1 server worlds can be retained.
 
 1. Launch the original **Planet Nomads**.
 2. Create a new single-player game or custom single-player world.
