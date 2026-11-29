@@ -4,19 +4,23 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.3.71**, supplied with multiplayer client **0.3.71** and Manager **0.1.36**. Update both client and server together to 0.3.71.
+The current bundled dedicated server is **0.4.0**, supplied with multiplayer client **0.4.0** and Manager **0.1.37**. Update both client and server together.
 
-> **Important:** Existing multiplayer worlds can be upgraded to 0.3.71 without resetting the world or deleting its persistence databases. Back up the entire world folder before updating. Compatibility with substantially older builds is not guaranteed.
+> **Breaking change in 0.4.0:** Existing multiplayer world saves from earlier versions are NOT compatible. Back up the entire old world folder and start a fresh world using the 0.4.0 server. Do not reuse old multiplayer persistence databases. All players and servers must use matching 0.4.0 versions.
 
-### Connection timeouts in 0.3.71
+### Server-side simulation in 0.4.0
+
+Shared manufacturing, resource extraction and electrical simulation run on the dedicated server, independently of the networking loop. Factory and electrical state are prepared at startup wherever saved data permits; simulation time pauses when no players are connected. Shared inventories are available to players without exclusive machine simulation ownership. Native vehicle physics leasing remains in place.
+
+Blueprint registration imports the complete native construction in a batch, including electrical and pipe connections and machine settings. This reduces registration delay and prevents partially committed constructions on import failure.
+
+Separate simulation diagnostic logs retain the newest 12 files per log series. Rapid switch toggling may occasionally desynchronise connected devices.
+
+### Connection timeouts in 0.4.0 (retained from 0.3.71)
 
 The client allows up to 300 seconds for world-loading readiness. Server network inactivity tolerance is extended to 360 seconds during client initialisation and returns to the normal 20 seconds once the client is ready.
 
 Server logging now includes inactivity timeout changes, timeout disconnects, disconnect packets, world checkpoint preparation duration and connection closure diagnostics.
-
-### Database maintenance in 0.3.59
-
-The server automatically cleans affected container databases on startup, removing unnecessary persistent inventory transaction records while retaining current inventory and machine state. The cause of excessive database growth has also been fixed. No manual database maintenance is required.
 
 Dropped items use server-owned shared state. Connected players can see and collect items dropped by other players, including partial stacks.
 
@@ -30,7 +34,7 @@ The dedicated server maintains the shared state of quest progression, journals a
 
 Tree destruction and Terraformer restoration are controlled by the dedicated server. Joining clients receive authoritative tree state rather than uploading their own tree catalogue. This prevents tree provenance conflicts during joining while preserving existing tree destruction and restoration records.
 
-The update does not require a world reset or deletion of existing persistence databases. See [0.3.69 release notes](../README.md#previous-release-0369).
+These features were introduced in [0.3.69](../README.md#previous-release-0369). The previous release's world-upgrade compatibility does not apply to 0.4.0.
 
 
 Small and large flight rotor configurations (idle hover, stabilisation and forward/side steering) are saved by the dedicated server, including settings captured from printed blueprints. Solar beacons use their native internal power supply; their navigation visibility, custom labels and selected icons persist. Existing vehicle physics and controls remain unchanged.
@@ -58,7 +62,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated worlds, each deliberately created with different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For 0.4.0, use fresh bundled templates, not previously played multiplayer copies. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
@@ -69,6 +73,8 @@ The dedicated server includes three pre-generated worlds, each deliberately crea
 Select a world under **SERVER → SAVE WORLD**, click **SAVE SETTINGS**, then launch your server.
 
 ## Using your own world
+
+Use a newly created vanilla single-player world for 0.4.0. Do not import an earlier multiplayer world or its persistence databases.
 
 1. Launch the original **Planet Nomads**.
 2. Create a new single-player game or custom single-player world.
@@ -108,7 +114,7 @@ Click **SAVE SETTINGS** when finished. Restart the server to load the saved sett
 
 ## World backups
 
-Back up the entire selected world folder, including `_main.db`, `_working.db` and all multiplayer persistence databases, before updating or changing game modes. The multiplayer databases store construction, containers, drops, electricity, environment, players, technology, quest progression, tree destruction and restoration, and shared object state. Preserve all of them, including plant and item spawner records. Copying only the two native databases is appropriate for importing a new single-player world, not for preserving a complete existing multiplayer world.
+Back up the entire selected world folder (for restoration using its matching server version), including `_main.db`, `_working.db` and all multiplayer persistence databases, before updating or changing game modes. The multiplayer databases store construction, containers, drops, electricity, environment, players, technology, quest progression, tree destruction and restoration, and shared object state. Preserve all of them, including plant and item spawner records. Copying only the two native databases is appropriate for importing a newly created single-player world, not for preserving or migrating an existing multiplayer world. Backups from earlier multiplayer versions are not compatible with 0.4.0.
 
 ## Allowing friends to connect
 
