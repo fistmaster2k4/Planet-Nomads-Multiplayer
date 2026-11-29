@@ -63,6 +63,22 @@ The INSTALL screen has separate client and server destinations. Once a component
 - **UNINSTALL** removes manager-managed client/server files while preserving saved worlds and unrelated files. Modified managed files may be retained.
 - Windows **Uninstall** removes the manager application and shortcuts.
 
+## Clean server installation for 0.4.0
+
+For existing server owners, uninstalling and reinstalling the dedicated server is the recommended route to a clean 0.4.0 installation.
+
+1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
+2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
+3. In Multiplayer Manager 0.1.37, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
+5. Select **INSTALL SERVER** to install 0.4.0 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.0 before connecting.
+7. Launch the server normally.
+
+**Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
+
+See [dedicated server setup](SERVER.md#clean-server-installation-for-040) for further server information.
+
 ## Player backup
 
 Under **OPTIONS**, use **BACKUP PROFILE** to save your player configuration, local saves and multiplayer identity. **RESTORE PROFILE** restores that backup.
