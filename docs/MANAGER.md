@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.41
+# Multiplayer Manager 0.1.42
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.41 installer includes multiplayer client **0.4.4** and dedicated server **0.4.4**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.42 installer includes multiplayer client **0.4.6** and dedicated server **0.4.6**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.4. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.6. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -84,7 +84,7 @@ When the Manager launches a Planet Nomads client and automatic profile backup is
 
 ### Report Bug
 
-Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect information for a GitHub issue.
+Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect information for a GitHub issue. This replaces the obsolete Craneballs reporting route removed from the game's main menu in 0.4.6.
 
 1. Choose where to save `NomadsBugReport.zip`. The default location is the dedicated-server installation folder.
 2. The Manager packages available BepInEx client logs, dedicated-server logs, Unity `Player.log` files and the installed Manager, client and server versions.
@@ -93,13 +93,22 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.4 bundled improvements
+### Multiplayer client/server 0.4.6 bundled improvements
+
+- Restored native exploration loot in wrecks, monuments and presents.
+- Existing affected worlds are repaired automatically on server startup without refilling collected loot or restoring dismantled containers.
+- Fixed a startup issue following loot restoration.
+- The obsolete in-game Craneballs bug-reporting button has been removed. Use the Manager's **REPORT BUG** option for multiplayer issues.
+
+See [What's new in 0.4.6](../README.md#whats-new-in-046).
+
+### Previous: multiplayer client/server 0.4.4 bundled improvements
 
 - Fixed a manufacturing issue that could interrupt production when machine output was blocked or storage was full.
 - The **DISCONNECTED** screen shows a brief reason and a **Backup Blueprints** option.
 - Retains the cockpit and vehicle stability fixes from 0.4.2.
 
-See [What's new in 0.4.4](../README.md#whats-new-in-044).
+See [What's new in 0.4.6](../README.md#whats-new-in-046).
 
 ### Previous: multiplayer client/server 0.4.2 bundled improvements
 
@@ -117,7 +126,7 @@ Rover travel and two-player driver/passenger authority have been tested successf
 - Incomplete mining captures remain pending; unsupported extraction is isolated rather than terminating the factory worker or preventing server startup.
 - Genuine disconnections during gameplay display a native quest-style local-only notification and leave the world playable for local backup.
 
-See [What's new in 0.4.4](../README.md#whats-new-in-044) and [recovering constructions after a disconnection](BLUEPRINTS.md#recovering-constructions-after-a-disconnection).
+See [What's new in 0.4.6](../README.md#whats-new-in-046) and [recovering constructions after a disconnection](BLUEPRINTS.md#recovering-constructions-after-a-disconnection).
 
 Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
 
@@ -193,8 +202,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.4 update](../README.md#whats-new-in-044).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.6 update](../README.md#whats-new-in-046).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.4, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.6, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
