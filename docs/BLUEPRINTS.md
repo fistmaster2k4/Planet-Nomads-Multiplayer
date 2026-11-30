@@ -4,9 +4,9 @@
 
 Planet Nomads can export construction blueprints locally through the **Replicator**, including on GOG. Steam Workshop publishing is optional: the local blueprint folder can be shared directly.
 
-## Printing blueprints in multiplayer — 0.4.4
+## Printing blueprints in multiplayer — 0.4.6
 
-With matching multiplayer client and dedicated server **0.4.4**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
+With matching multiplayer client and dedicated server **0.4.6**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
 
 - Printed vehicles and structures persist when players disconnect and reconnect.
 - Generated child grids, suspension assemblies, electrical connections and functional component settings are included in construction synchronisation.
@@ -15,7 +15,7 @@ With matching multiplayer client and dedicated server **0.4.4**, the game's nati
 - Large constructions now become interactive much faster; allow the registration to complete before use. Actual times depend on size, network and hardware.
 - Failed registration is rolled back rather than leaving a partially persisted construction. Native health and weld values are preserved independently; rejected operations display a not-saved notification instead of deliberately disconnecting the client.
 
-**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.41**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
+**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.42**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
 
 Steam Workshop access is not needed to use locally shared blueprint folders.
 
@@ -25,7 +25,7 @@ Custom block names and action keybindings defined in printed blueprints are capt
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.4 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.6 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -38,7 +38,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.4 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.6 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 ## Local blueprint directory
 
@@ -77,6 +77,6 @@ Keep the original numbered folder name and files intact. If a folder with the sa
 
 Our Multiplayer Rover was created and tested on GOG, then published to Steam Workshop using the Steam version's Replicator. Its local exported blueprint includes the **undriven rounded cockpit (block 30004)** as well as the standard driven cockpit.
 
-**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.4**. A stock game may not recognise custom blocks. Since 0.4.2, the driven cockpit takes priority for vehicle physics authority when a passenger cockpit is occupied; this was verified in two-player rover testing. Steam Workshop access is not required to share the local files.
+**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.6**. A stock game may not recognise custom blocks. Since 0.4.2, the driven cockpit takes priority for vehicle physics authority when a passenger cockpit is occupied; this was verified in two-player rover testing. Steam Workshop access is not required to share the local files.
 
 This describes the native local blueprint format. For manual imports, check the blueprint appears in the receiving game's Replicator before relying on it.
