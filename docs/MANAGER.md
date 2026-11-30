@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.43
+# Multiplayer Manager 0.1.44
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.43 installer includes multiplayer client **0.4.7** and dedicated server **0.4.7**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.44 installer includes multiplayer client **0.4.8** and dedicated server **0.4.8**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.7. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.8. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -93,7 +93,16 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.7 bundled improvements — Persistent Hotbars
+### Multiplayer client/server 0.4.8 bundled improvements — Hotbar Initialisation Fix
+
+- Fixed an issue where persistent hotbar restoration could prevent players from completing world loading.
+- Hotbar assignments are restored once the game's player and inventory systems are ready, without interrupting GUI initialisation or multiplayer connection.
+- Existing hotbar layouts are retained; no reconfiguration is required.
+- Successful world loading and hotbar persistence have been verified in gameplay when joining a different Survival world, including greyed-out items and locked technology.
+
+See [What's new in 0.4.8](../README.md#whats-new-in-048).
+
+### Previous: multiplayer client/server 0.4.7 bundled improvements — Persistent Hotbars
 
 - All 100 hotbar slots are saved locally against your multiplayer player profile, retaining your preferred layout across sessions, worlds and servers.
 - Items that run out retain their icons, greyed out with a quantity of zero. Replenishing your inventory automatically reactivates them and updates their quantities.
@@ -101,7 +110,7 @@ World saves and databases are not included.
 - Hotbar changes are saved immediately, surviving unexpected disconnections and game restarts.
 - Single-player hotbar behaviour remains unchanged.
 
-See [What's new in 0.4.7](../README.md#whats-new-in-047).
+See [Previous release 0.4.7](../README.md#previous-release-047).
 
 ### Previous: multiplayer client/server 0.4.6 bundled improvements
 
@@ -212,8 +221,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.7 update](../README.md#whats-new-in-047).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.8 update](../README.md#whats-new-in-048).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.7, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.8, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
