@@ -26,6 +26,10 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 - Hotbar changes are saved immediately, surviving unexpected disconnections and game restarts.
 - Single-player hotbar behaviour remains unchanged.
 
+  <img width="724" height="135" alt="Screenshot 2026-11-30 213512" src="https://github.com/user-attachments/assets/4550afad-ef64-4ba6-a92f-eb99729eddd3" />
+
+<img width="702" height="115" alt="Screenshot 2026-11-30 213529" src="https://github.com/user-attachments/assets/f60cbbdb-d2fc-40f9-84e8-2c0b2d4708d8" />
+
 Hotbar persistence, depleted-item icons, replenishment, reconnecting, forced disconnection and a full game restart have been verified in multiplayer gameplay.
 
 **Manager 0.1.43 includes matching multiplayer client and dedicated server 0.4.7.** Update both components together.
