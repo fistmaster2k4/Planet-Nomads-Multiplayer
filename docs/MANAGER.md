@@ -95,7 +95,7 @@ World saves and databases are not included.
 
 ### Multiplayer client/server 0.4.4 bundled improvements
 
-- Manufacturing continues reliably when machine output is blocked or storage is full.
+- Fixed a manufacturing issue that could interrupt production when machine output was blocked or storage was full.
 - The **DISCONNECTED** screen shows a brief reason and a **Backup Blueprints** option.
 - Retains the cockpit and vehicle stability fixes from 0.4.2.
 
@@ -117,7 +117,7 @@ Rover travel and two-player driver/passenger authority have been tested successf
 - Incomplete mining captures remain pending; unsupported extraction is isolated rather than terminating the factory worker or preventing server startup.
 - Genuine disconnections during gameplay display a native quest-style local-only notification and leave the world playable for local backup.
 
-See [What's new in 0.4.2](../README.md#previous-release-042) and [recovering constructions after a disconnection](BLUEPRINTS.md#recovering-constructions-after-a-disconnection).
+See [What's new in 0.4.4](../README.md#whats-new-in-044) and [recovering constructions after a disconnection](BLUEPRINTS.md#recovering-constructions-after-a-disconnection).
 
 Intermittent native SQLite and Manager compression failures, and a separate construction regression baseline failure, remain under investigation. If you encounter crashes, unexpected disconnections or other instability, please [open a GitHub issue](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues) with diagnostic logs and a description of what you were doing.
 
@@ -193,8 +193,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.2 update](../README.md#previous-release-042).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.4 update](../README.md#whats-new-in-044).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.2, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.4, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
