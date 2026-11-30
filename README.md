@@ -60,8 +60,6 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 **Manager 0.1.39 included matching multiplayer client and dedicated server 0.4.2.**
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.4. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
-
 ## Recovering constructions after a disconnection
 
 If a live multiplayer connection is lost, 0.4.4 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
@@ -299,8 +297,6 @@ Available from the beginning of multiplayer survival, the Biomass Stove is a sel
 ### Manager installation and world controls
 
 The Manager provides independent client and dedicated-server installation and update controls, plus per-world gameplay settings. It recognises managed files changed outside the Manager and supports updating either component separately. See [Manager controls](docs/MANAGER.md) and [starter worlds](docs/SERVER.md#included-starter-worlds).
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.4. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Multiplayer features
 
