@@ -16,6 +16,20 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 | Multiplayer client mod | **0.4.7** |
 | Dedicated server | **0.4.7** |
 
+## Project status — Feature complete
+
+**As of version 0.4.7, Planet Nomads Multiplayer is considered feature complete.**
+
+The goal of this project was simple: to give Planet Nomads players the multiplayer experience they always wanted, without losing the character of the original game. You can now explore configurable, persistent worlds with friends, progress through the original quests together, build shared bases, construct and operate vehicles, and establish your own mining, manufacturing and transport networks.
+
+The original game remains at the heart of the experience. A handful of carefully chosen additions address multiplayer balancing and quality of life, while the dedicated server handles shared world persistence, manufacturing and electrical simulation. The mod runs on the original retail game rather than a rebuilt Unity project.
+
+Feature complete does not mean bug free, nor does it mean development has been abandoned. The focus now shifts towards maintenance, stability, compatibility, community-reported issues and refinements to server administration rather than continually expanding the scope of the mod.
+
+Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
+
+**The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
 ## What's new in 0.4.7
 
 ### Persistent Hotbars
