@@ -26,6 +26,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 - Removed the obsolete Craneballs **Report a Bug** button from the game's main menu. Please use the Multiplayer Manager's **OPTIONS → PLAYER PROFILE → REPORT BUG** or the [GitHub issue tracker](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues).
 
 Loot restoration has been verified in an existing Survival world by revisiting a previously empty alien monument container. Existing quest progress is retained.
+<p align="center">
+<img width="582" height="371" alt="image" src="https://github.com/user-attachments/assets/d4526e43-2b71-496a-ae28-9155dcd24a2c" />
+</p>
 
 **Manager 0.1.42 includes matching multiplayer client and dedicated server 0.4.6.** Update both components together.
 
