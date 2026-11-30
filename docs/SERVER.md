@@ -4,9 +4,9 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.7**, supplied with multiplayer client **0.4.7** and Manager **0.1.43**. Update both client and server together.
+The current bundled dedicated server is **0.4.8**, supplied with multiplayer client **0.4.8** and Manager **0.1.44**. Update both client and server together.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.7. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.8. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
@@ -14,15 +14,19 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.43, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.44, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.7 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.7 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.8 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.8 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
 
-### Persistent player hotbars in 0.4.7
+### Hotbar initialisation fix in 0.4.8
+
+The client now waits until the game's player and inventory systems are ready before restoring saved hotbar assignments, fixing a world-loading issue. Existing layouts and worlds are retained; no additional server configuration is needed.
+
+### Persistent player hotbars (introduced in 0.4.7)
 
 Multiplayer hotbar layouts are stored locally against each player's profile, not in the server world. All ten pages follow the player between servers. Unavailable items and locked blocks retain their assignments without granting inventory items or technology. Server administrators need no additional configuration.
 
@@ -32,7 +36,7 @@ Missing loot in surviving wreck, monument and present containers is restored aut
 
 ### Manufacturing stability (introduced in 0.4.4)
 
-Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.7 clients.
+Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.8 clients.
 
 ### Vehicle authority and cockpit stability (introduced in 0.4.2)
 
@@ -106,7 +110,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.7. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.8. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
