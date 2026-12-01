@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.49** |
-| Multiplayer client mod | **0.4.17** |
-| Dedicated server | **0.4.17** |
+| Multiplayer Manager | **0.1.50** |
+| Multiplayer client mod | **0.4.20** |
+| Dedicated server | **0.4.20** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,40 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.17
+## What's new in 0.4.20
+
+### Improved Player and Vehicle Presentation
+
+- Independently configurable player and vehicle presentation rates of 15, 30 or 60 Hz.
+- Improved vehicle interpolation using a time-based buffer for smoother movement and reduced visible network jitter.
+- Improved third-person passenger camera presentation, synchronised with the displayed vehicle movement whilst retaining native orbit, zoom and collision handling.
+- Smoother first-person cockpit presentation for passengers.
+- Grid-relative presentation for remote players walking aboard moving constructions.
+- Existing native vehicle physics, driver controls and cockpit authority remain unchanged.
+
+Passenger cockpit and third-person camera improvements have been observed in local two-client gameplay. Local walking behaviour aboard moving vehicles has not been changed or fully verified.
+
+**Default server presentation settings (Manager 0.1.50):**
+
+```ini
+# Presentation only; supported frequencies: 15/30/60 Hz.
+# Read on server restart.
+# World: remote player movement, orientation and animation.
+# Vehicle: moving/articulated grids and wheel presentation; not physics timesteps.
+WorldPresentationHz=60
+VehiclePresentationHz=60
+VehicleInterpolationBufferMs=120
+```
+
+Adjust these values in `server.cfg` to suit your hardware and network. The buffer value is in milliseconds; changes take effect on server restart. The Manager adds missing settings on installation or update while preserving existing values and other server settings. These options affect presentation, not native physics timesteps or production simulation.
+
+See the [dedicated server guide](docs/SERVER.md#presentation-settings-in-0420) for configuration details.
+
+**Manager 0.1.50 includes matching multiplayer client and dedicated server 0.4.20.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.20. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.17
 
 ### Vehicle Control, Construction Stability and Inventory Consistency
 
@@ -41,9 +74,7 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 - Connected printers and storage containers automatically provide their current inventory contents through wireless transmitters, without requiring manual inspection.
 - Live material availability updates are retained across all wireless transmitters within range.
 
-**Manager 0.1.49 includes matching multiplayer client and dedicated server 0.4.17.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.17. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.49 included matching multiplayer client and dedicated server 0.4.17.**
 
 ## Previous release: 0.4.13
 
@@ -178,7 +209,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.17 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.20 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -191,7 +222,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.17 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.20 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
