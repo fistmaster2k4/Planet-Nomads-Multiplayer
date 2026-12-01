@@ -34,6 +34,10 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 ### Physics Restoration and Light Colour Persistence
 
+<p align="center">
+<img width="960" height="540" alt="20261201104931_1" src="https://github.com/user-attachments/assets/fafb4870-c356-4bf4-afef-53817b81401c" />
+</p>
+
 - Improved construction and vehicle physics restoration when joining multiplayer worlds. Complete connected assemblies, including suspension, pivots and child grids, are restored before physics simulation resumes.
 - Prevented delayed construction restoration from interfering with actively simulated vehicles, reducing the risk of runaway vehicles.
 - Fixed indoor lights and illuminated pylons reverting to white instead of retaining their selected colours.
