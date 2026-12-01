@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.49
+# Multiplayer Manager 0.1.50
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.49 installer includes multiplayer client **0.4.17** and dedicated server **0.4.17**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.50 installer includes multiplayer client **0.4.20** and dedicated server **0.4.20**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.17. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.20. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -93,7 +93,34 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.17 bundled improvements — Vehicle Control, Construction Stability and Inventory Consistency
+### Multiplayer client/server 0.4.20 bundled improvements — Improved Player and Vehicle Presentation
+
+- Independently configurable player and vehicle presentation rates of 15, 30 or 60 Hz.
+- Improved vehicle interpolation using a time-based buffer for smoother movement and reduced visible network jitter.
+- Improved third-person passenger camera presentation, synchronised with the displayed vehicle movement whilst retaining native orbit, zoom and collision handling.
+- Smoother first-person cockpit presentation for passengers.
+- Grid-relative presentation for remote players walking aboard moving constructions.
+- Existing native vehicle physics, driver controls and cockpit authority remain unchanged.
+
+Passenger cockpit and third-person camera improvements have been observed in local two-client gameplay. Local walking behaviour aboard moving vehicles has not been changed or fully verified.
+
+**Default server presentation settings (Manager 0.1.50):**
+
+```ini
+# Presentation only; supported frequencies: 15/30/60 Hz.
+# Read on server restart.
+# World: remote player movement, orientation and animation.
+# Vehicle: moving/articulated grids and wheel presentation; not physics timesteps.
+WorldPresentationHz=60
+VehiclePresentationHz=60
+VehicleInterpolationBufferMs=120
+```
+
+Adjust these values in `server.cfg` to suit your hardware and network. The buffer value is in milliseconds; changes take effect on server restart. The Manager adds missing settings on installation or update while preserving existing values and other server settings. These options affect presentation, not native physics timesteps or production simulation.
+
+See [What's new in 0.4.20](../README.md#whats-new-in-0420).
+
+### Previous: multiplayer client/server 0.4.17 bundled improvements — Vehicle Control, Construction Stability and Inventory Consistency
 
 - Passenger cockpits can control a vehicle when the driver's cockpit is unoccupied. Control transfers automatically to the driver when they enter and returns to a seated passenger when the driver exits.
 - Fixed newly constructed cockpits becoming inaccessible and unfinished construction frames preventing vehicle operation.
@@ -102,7 +129,7 @@ World saves and databases are not included.
 - Connected printers and storage containers automatically provide their current inventory contents through wireless transmitters, without requiring manual inspection.
 - Live material availability updates are retained across all wireless transmitters within range.
 
-See [What's new in 0.4.17](../README.md#whats-new-in-0417).
+See [Previous release 0.4.17](../README.md#previous-release-0417).
 
 ### Previous: multiplayer client/server 0.4.13 bundled improvements — Physics Restoration and Light Colour Persistence
 
@@ -266,8 +293,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.17 update](../README.md#whats-new-in-0417).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.20 update](../README.md#whats-new-in-0420).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.17, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.20, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
