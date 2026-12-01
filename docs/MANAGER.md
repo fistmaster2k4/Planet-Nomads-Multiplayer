@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.48
+# Multiplayer Manager 0.1.49
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.48 installer includes multiplayer client **0.4.13** and dedicated server **0.4.13**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.49 installer includes multiplayer client **0.4.17** and dedicated server **0.4.17**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.13. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.17. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -93,7 +93,18 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.13 bundled improvements — Physics Restoration and Light Colour Persistence
+### Multiplayer client/server 0.4.17 bundled improvements — Vehicle Control, Construction Stability and Inventory Consistency
+
+- Passenger cockpits can control a vehicle when the driver's cockpit is unoccupied. Control transfers automatically to the driver when they enter and returns to a seated passenger when the driver exits.
+- Fixed newly constructed cockpits becoming inaccessible and unfinished construction frames preventing vehicle operation.
+- Fixed a server shutdown when detaching vehicles from jack stands. Inventories, electrical connections, stored energy and production progress are retained when constructions split.
+- Fixed wireless construction material duplication. Construction now correctly deducts materials from server-authoritative inventories.
+- Connected printers and storage containers automatically provide their current inventory contents through wireless transmitters, without requiring manual inspection.
+- Live material availability updates are retained across all wireless transmitters within range.
+
+See [What's new in 0.4.17](../README.md#whats-new-in-0417).
+
+### Previous: multiplayer client/server 0.4.13 bundled improvements — Physics Restoration and Light Colour Persistence
 
 - Improved construction and vehicle physics restoration when joining multiplayer worlds. Complete connected assemblies, including suspension, pivots and child grids, are restored before physics simulation resumes.
 - Prevented delayed construction restoration from interfering with actively simulated vehicles, reducing the risk of runaway vehicles.
@@ -106,7 +117,7 @@ Repeated reconnects with a heavily articulated 20-wheel rover and light colour r
 
 The physics changes address a potential cause of the runaway vehicle behaviour reported in [issue #72](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/72). Further community verification is welcomed; this issue is not yet confirmed resolved.
 
-See [What's new in 0.4.13](../README.md#whats-new-in-0413).
+See [Previous release 0.4.13](../README.md#previous-release-0413).
 
 ### Previous: multiplayer client/server 0.4.11 bundled improvements — Wireless Construction Inventory Fix
 
@@ -255,8 +266,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.13 update](../README.md#whats-new-in-0413).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.17 update](../README.md#whats-new-in-0417).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.13, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.17, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
