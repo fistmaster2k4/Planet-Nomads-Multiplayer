@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.48** |
-| Multiplayer client mod | **0.4.13** |
-| Dedicated server | **0.4.13** |
+| Multiplayer Manager | **0.1.49** |
+| Multiplayer client mod | **0.4.17** |
+| Dedicated server | **0.4.17** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,22 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.13
+## What's new in 0.4.17
+
+### Vehicle Control, Construction Stability and Inventory Consistency
+
+- Passenger cockpits can control a vehicle when the driver's cockpit is unoccupied. Control transfers automatically to the driver when they enter and returns to a seated passenger when the driver exits.
+- Fixed newly constructed cockpits becoming inaccessible and unfinished construction frames preventing vehicle operation.
+- Fixed a server shutdown when detaching vehicles from jack stands. Inventories, electrical connections, stored energy and production progress are retained when constructions split.
+- Fixed wireless construction material duplication. Construction now correctly deducts materials from server-authoritative inventories.
+- Connected printers and storage containers automatically provide their current inventory contents through wireless transmitters, without requiring manual inspection.
+- Live material availability updates are retained across all wireless transmitters within range.
+
+**Manager 0.1.49 includes matching multiplayer client and dedicated server 0.4.17.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.17. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.13
 
 ### Physics Restoration and Light Colour Persistence
 
@@ -49,9 +64,7 @@ Repeated reconnects with a heavily articulated 20-wheel rover and light colour r
 
 The physics changes address a potential cause of the runaway vehicle behaviour reported in [issue #72](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/72). Further community verification is welcomed; this issue is not yet confirmed resolved.
 
-**Manager 0.1.48 includes matching multiplayer client and dedicated server 0.4.13.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.13. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.48 included matching multiplayer client and dedicated server 0.4.13.**
 
 ## Previous release: 0.4.11
 
@@ -165,7 +178,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.13 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.17 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -178,7 +191,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.13 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.17 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
