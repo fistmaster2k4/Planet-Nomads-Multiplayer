@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.50
+# Multiplayer Manager 0.1.51
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.50 installer includes multiplayer client **0.4.20** and dedicated server **0.4.20**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.51 installer includes multiplayer client **0.4.21** and dedicated server **0.4.21**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.20. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.21. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -93,7 +93,18 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.20 bundled improvements — Improved Player and Vehicle Presentation
+### Multiplayer client/server 0.4.21 bundled improvements — Creative Mode Generator Fix
+
+- Fixed Creative-mode infinite fuel initialisation for generators with an already registered inventory, including generators printed through the Replicator.
+- Covers all seven entries in the native fuel catalogue, including both deuterium generator sizes.
+- Existing affected generators are corrected during startup or registration without requiring dismantling and replacement.
+- Existing inventory contents are preserved; Survival fuel consumption is unchanged.
+
+All player and vehicle presentation improvements introduced in 0.4.20 are retained.
+
+See [What's new in 0.4.21](../README.md#whats-new-in-0421).
+
+### Previous: multiplayer client/server 0.4.20 bundled improvements — Improved Player and Vehicle Presentation
 
 - Independently configurable player and vehicle presentation rates of 15, 30 or 60 Hz.
 - Improved vehicle interpolation using a time-based buffer for smoother movement and reduced visible network jitter.
@@ -118,7 +129,7 @@ VehicleInterpolationBufferMs=120
 
 Adjust these values in `server.cfg` to suit your hardware and network. The buffer value is in milliseconds; changes take effect on server restart. The Manager adds missing settings on installation or update while preserving existing values and other server settings. These options affect presentation, not native physics timesteps or production simulation.
 
-See [What's new in 0.4.20](../README.md#whats-new-in-0420).
+See [Previous release 0.4.20](../README.md#previous-release-0420).
 
 ### Previous: multiplayer client/server 0.4.17 bundled improvements — Vehicle Control, Construction Stability and Inventory Consistency
 
@@ -293,8 +304,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.20 update](../README.md#whats-new-in-0420).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.21 update](../README.md#whats-new-in-0421).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.20, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.21, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
