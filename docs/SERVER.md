@@ -4,9 +4,9 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.21**, supplied with multiplayer client **0.4.21** and Manager **0.1.51**. Update both client and server together.
+The current bundled dedicated server is **0.4.23**, supplied with multiplayer client **0.4.23** and Manager **0.1.52**. Update both client and server together.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.21. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.23. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
@@ -14,13 +14,33 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.51, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.52, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.21 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.21 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.23 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.23 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
+
+### Go Away Gun — Server Administration Tool in 0.4.23
+
+The **Go Away Gun** is a server administrator-only construction recovery and removal tool, using a distinctive red scanner model and inventory icon.
+
+**Obtaining the tool:** Administrators receive it automatically in Survival and Free Roam when an inventory slot is available. In Creative mode it is assigned to hotbar page 1, slot 1. It cannot be crafted, and all actions require server-validated administrator permissions.
+
+**Using the Go Away Gun:**
+
+1. Equip the tool and aim at the construction you wish to freeze, unfreeze or remove. The complete connected assembly, including articulated child grids, is highlighted.
+2. **Left click:** Toggle freeze physics mode on the selected construction.
+3. **Right click:** Remove the selected construction after accepting the confirmation dialogue.
+
+Frozen constructions retain their immobilised state across server restarts. Electrical networks, manufacturing and inventory access remain operational while frozen. Players can disable problematic machinery before the administrator releases the construction. Unfreezing resumes normal physics from rest, clearing previous linear and angular momentum.
+
+**Warning:** Airborne constructions may fall when unfrozen as normal gravity and physics resume. Removal permanently deletes the complete selected construction, including child grids and stored contents, without material refunds. Use it with care.
+
+**Note:** Some remnants may be visible after removal, they'll be cleaned from your client on next rejoin.
+
+All previous multiplayer improvements are retained.
 
 ### Creative Mode Generator Fix in 0.4.21
 
@@ -99,7 +119,7 @@ Missing loot in surviving wreck, monument and present containers is restored aut
 
 ### Manufacturing stability (introduced in 0.4.4)
 
-Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.21 clients.
+Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.23 clients.
 
 ### Vehicle authority and cockpit stability (introduced in 0.4.2)
 
@@ -173,7 +193,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.21. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.23. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
