@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.50** |
-| Multiplayer client mod | **0.4.20** |
-| Dedicated server | **0.4.20** |
+| Multiplayer Manager | **0.1.51** |
+| Multiplayer client mod | **0.4.21** |
+| Dedicated server | **0.4.21** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,22 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.20
+## What's new in 0.4.21
+
+### Creative Mode Generator Fix
+
+- Fixed Creative-mode infinite fuel initialisation for generators with an already registered inventory, including generators printed through the Replicator.
+- Covers all seven entries in the native fuel catalogue, including both deuterium generator sizes.
+- Existing affected generators are corrected during startup or registration without requiring dismantling and replacement.
+- Existing inventory contents are preserved; Survival fuel consumption is unchanged.
+
+All player and vehicle presentation improvements introduced in 0.4.20 are retained.
+
+**Manager 0.1.51 includes matching multiplayer client and dedicated server 0.4.21.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.21. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.20
 
 ### Improved Player and Vehicle Presentation
 
@@ -59,9 +74,7 @@ Adjust these values in `server.cfg` to suit your hardware and network. The buffe
 
 See the [dedicated server guide](docs/SERVER.md#presentation-settings-in-0420) for configuration details.
 
-**Manager 0.1.50 includes matching multiplayer client and dedicated server 0.4.20.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.20. No world reset, server reinstallation or hotbar reconfiguration is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.50 included matching multiplayer client and dedicated server 0.4.20.**
 
 ## Previous release: 0.4.17
 
@@ -209,7 +222,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.20 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.21 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -222,7 +235,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.20 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.21 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
