@@ -33,8 +33,13 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 ## What's new in 0.4.23
 
 ### Go Away Gun — Server Administration Tool
-
+<p aling="center">
+<img width="146" height="165" alt="Screenshot 2026-12-02 035702" src="https://github.com/user-attachments/assets/b36a79f7-d3eb-44bb-92f6-679050980560" />
+</p>
 The **Go Away Gun** is a server administrator-only construction recovery and removal tool, using a distinctive red scanner model and inventory icon.
+<p aling="center">
+<img width="201" height="320" alt="Screenshot 2026-12-02 040656" src="https://github.com/user-attachments/assets/f19b56e3-f58e-433f-ad37-829632a9c668" />
+</p>
 
 **Obtaining the tool:** Administrators receive it automatically in Survival and Free Roam when an inventory slot is available. In Creative mode it is assigned to hotbar page 1, slot 1. It cannot be crafted, and all actions require server-validated administrator permissions.
 
@@ -43,6 +48,10 @@ The **Go Away Gun** is a server administrator-only construction recovery and rem
 1. Equip the tool and aim at the construction you wish to freeze, unfreeze or remove. The complete connected assembly, including articulated child grids, is highlighted.
 2. **Left click:** Toggle freeze physics mode on the selected construction.
 3. **Right click:** Remove the selected construction after accepting the confirmation dialogue.
+<p aling="center">
+<img width="556" height="126" alt="Screenshot 2026-12-02 035817" src="https://github.com/user-attachments/assets/5e675fab-93f1-43e2-af69-19f33768cb9a" />
+<img width="486" height="319" alt="image" src="https://github.com/user-attachments/assets/7acdf908-8ae0-4d24-9e95-576aa3365523" />
+</p>
 
 Frozen constructions retain their immobilised state across server restarts. Electrical networks, manufacturing and inventory access remain operational while frozen. Players can disable problematic machinery before the administrator releases the construction. Unfreezing resumes normal physics from rest, clearing previous linear and angular momentum.
 
