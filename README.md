@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.52** |
-| Multiplayer client mod | **0.4.23** |
-| Dedicated server | **0.4.23** |
+| Multiplayer Manager | **0.1.53** |
+| Multiplayer client mod | **0.4.24** |
+| Dedicated server | **0.4.24** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,28 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.23
+## What's new in 0.4.24
+
+### Shared Planetary Mapping
+
+Radar scans now reveal terrain for everyone on the server. Discovered coverage is shared and persists across player rejoins and server restarts. Newly joining players receive the accumulated coverage automatically.
+
+- Use an operational, powered radar as normal to survey the surrounding terrain.
+- The single custom map waypoint is shared and persistent. Placing, moving or removing it updates the waypoint for all players.
+- Quest POIs and exploration discoveries remain player-specific. Physical beacons retain their existing functionality.
+- Only new discovery coverage is transmitted and stored; duplicate and redundant scan coverage is eliminated.
+- Clients generate their own map imagery using the native terrain renderer, with reusable local caching. Map generation does not delay entry into gameplay.
+- No continuous map synchronisation or server-side image generation is required.
+
+Resolves [Issue #83 — Map not saved](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/83). Shared radar coverage, the shared waypoint, rejoin and server restart persistence have been verified in multiplayer gameplay.
+
+All previous multiplayer improvements, including the Go Away Gun, are retained.
+
+**Manager 0.1.53 includes matching multiplayer client and dedicated server 0.4.24.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.24. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.23
 
 ### Go Away Gun — Server Administration Tool
 <p aling="center">
@@ -61,9 +82,7 @@ Frozen constructions retain their immobilised state across server restarts. Elec
 
 All previous multiplayer improvements are retained.
 
-**Manager 0.1.52 includes matching multiplayer client and dedicated server 0.4.23.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.23. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.52 included matching multiplayer client and dedicated server 0.4.23.**
 
 ## Previous release: 0.4.21
 
@@ -255,7 +274,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.23 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.24 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -268,7 +287,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.23 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.24 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
@@ -505,6 +524,7 @@ The Manager provides independent client and dedicated-server installation and up
 - Original single-player game modes and menus remain available.
 - Custom world loading from the dedicated server.
 - Persistent player identity and configured server administrator recognition.
+- Shared persistent radar mapping and a single shared custom map waypoint, with individual quest POI discoveries.
 - Administrator-only Go Away Gun for freezing, unfreezing and permanently removing complete constructions.
 - Game launch from the manager, with the server console left visible. Steam installations launch through Steam; GOG installations launch directly.
 
