@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.53** |
-| Multiplayer client mod | **0.4.24** |
-| Dedicated server | **0.4.24** |
+| Multiplayer Manager | **0.1.54** |
+| Multiplayer client mod | **0.4.29** |
+| Dedicated server | **0.4.29** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,39 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.24
+## What's new in 0.4.29
+
+### Cockpit Water Exclusion Fixes
+
+- Extended water exclusion to additional enclosed driver and passenger cockpit variants.
+- Corrected underwater oxygen depletion, visor effects and breathing audio while occupying completed enclosed cockpits.
+- Open cockpits and unfinished cockpit blocks retain their native behaviour.
+
+### Underwater Construction — New Feature
+
+Build dry, habitable structures beneath the ocean using existing Planet Nomads construction blocks.
+
+- Compatible, fully welded structural blocks generate protected interior volumes where their perpendicular projections overlap. No new construction blocks, airtight rooms or sealed doors are required.
+- Players can walk, build and interact with machinery and storage normally inside protected underwater areas. Swimming, underwater visual effects and oxygen depletion are suppressed within these volumes.
+- Water entry and exit sounds and environmental audio transition naturally at protected boundaries.
+- Protected interiors also provide breathable environments above the planet's natural atmospheric limit.
+- Wheels, floaters and hover pads recognise protected interiors, allowing normal vehicle operation in submerged garages and transport tunnels.
+- Protected volumes move with their parent rigid construction grid, opening up possibilities for mobile underwater habitats and submersibles. Independently articulated grids generate their own volumes.
+- Existing constructions and Replicator blueprints automatically benefit from the system. Volumes are regenerated when qualifying construction geometry changes.
+
+Protected interiors are geometry-based, not a flooding or pressure simulation. Open doors do not invalidate a protected volume. Cockpit occupancy alone does not remove water effects from external vehicle components.
+
+The system derives its volumes locally from existing construction data, with negligible observed performance overhead and no additional dedicated-server simulation or network synchronisation.
+
+Underwater bases, garages and vehicle tunnels have been demonstrated in gameplay. More elaborate mobile habitats and submersibles are possibilities for players to explore.
+
+All previous multiplayer improvements, including shared planetary mapping and the Go Away Gun, are retained.
+
+**Manager 0.1.54 includes matching multiplayer client and dedicated server 0.4.29.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.29. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.24
 
 ### Shared Planetary Mapping
 
@@ -51,9 +83,7 @@ Resolves [Issue #83 — Map not saved](https://github.com/fistmaster2k4/Planet-N
 
 All previous multiplayer improvements, including the Go Away Gun, are retained.
 
-**Manager 0.1.53 includes matching multiplayer client and dedicated server 0.4.24.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.24. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.53 included matching multiplayer client and dedicated server 0.4.24.**
 
 ## Previous release: 0.4.23
 
@@ -278,7 +308,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.24 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.29 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -291,7 +321,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.24 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.29 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
@@ -528,6 +558,7 @@ The Manager provides independent client and dedicated-server installation and up
 - Original single-player game modes and menus remain available.
 - Custom world loading from the dedicated server.
 - Persistent player identity and configured server administrator recognition.
+- Protected underwater and high-altitude interiors using existing construction blocks, with enclosed cockpit water exclusion and vehicle environmental corrections.
 - Shared persistent radar mapping and a single shared custom map waypoint, with individual quest POI discoveries.
 - Administrator-only Go Away Gun for freezing, unfreezing and permanently removing complete constructions.
 - Game launch from the manager, with the server console left visible. Steam installations launch through Steam; GOG installations launch directly.
