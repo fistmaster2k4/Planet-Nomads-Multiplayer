@@ -41,6 +41,9 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 ### Underwater Construction — New Feature
 
 Build dry, habitable structures beneath the ocean using existing Planet Nomads construction blocks.
+<p align="center">
+<img width="960" height="540" alt="20261203144141_1" src="https://github.com/user-attachments/assets/3898f359-7eb3-444a-aaca-d7858d7a99ee" />
+</p>
 
 - Compatible, fully welded structural blocks generate protected interior volumes where their perpendicular projections overlap. No new construction blocks, airtight rooms or sealed doors are required.
 - Players can walk, build and interact with machinery and storage normally inside protected underwater areas. Swimming, underwater visual effects and oxygen depletion are suppressed within these volumes.
