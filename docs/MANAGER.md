@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.52
+# Multiplayer Manager 0.1.53
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.52 installer includes multiplayer client **0.4.23** and dedicated server **0.4.23**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.53 installer includes multiplayer client **0.4.24** and dedicated server **0.4.24**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.23. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.24. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -93,7 +93,24 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.23 bundled improvements — Go Away Gun
+### Multiplayer client/server 0.4.24 bundled improvements — Shared Planetary Mapping
+
+Radar scans now reveal terrain for everyone on the server. Discovered coverage is shared and persists across player rejoins and server restarts. Newly joining players receive the accumulated coverage automatically.
+
+- Use an operational, powered radar as normal to survey the surrounding terrain.
+- The single custom map waypoint is shared and persistent. Placing, moving or removing it updates the waypoint for all players.
+- Quest POIs and exploration discoveries remain player-specific. Physical beacons retain their existing functionality.
+- Only new discovery coverage is transmitted and stored; duplicate and redundant scan coverage is eliminated.
+- Clients generate their own map imagery using the native terrain renderer, with reusable local caching. Map generation does not delay entry into gameplay.
+- No continuous map synchronisation or server-side image generation is required.
+
+Resolves [Issue #83 — Map not saved](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/83). Shared radar coverage, the shared waypoint, rejoin and server restart persistence have been verified in multiplayer gameplay.
+
+All previous multiplayer improvements, including the Go Away Gun, are retained.
+
+See [What's new in 0.4.24](../README.md#whats-new-in-0424).
+
+### Previous: multiplayer client/server 0.4.23 bundled improvements — Go Away Gun
 
 The **Go Away Gun** is a server administrator-only construction recovery and removal tool, using a distinctive red scanner model and inventory icon.
 
@@ -113,7 +130,7 @@ Frozen constructions retain their immobilised state across server restarts. Elec
 
 All previous multiplayer improvements are retained.
 
-See [What's new in 0.4.23](../README.md#whats-new-in-0423).
+See [Previous release 0.4.23](../README.md#previous-release-0423).
 
 ### Previous: multiplayer client/server 0.4.21 bundled improvements — Creative Mode Generator Fix
 
@@ -326,8 +343,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.23 update](../README.md#whats-new-in-0423).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.24 update](../README.md#whats-new-in-0424).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.23, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.24, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
