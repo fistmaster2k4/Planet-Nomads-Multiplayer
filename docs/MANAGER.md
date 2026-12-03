@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.53
+# Multiplayer Manager 0.1.54
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.53 installer includes multiplayer client **0.4.24** and dedicated server **0.4.24**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.54 installer includes multiplayer client **0.4.29** and dedicated server **0.4.29**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.24. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.29. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -93,7 +93,35 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.24 bundled improvements — Shared Planetary Mapping
+### Multiplayer client/server 0.4.29 bundled improvements — Underwater Construction
+
+#### Cockpit Water Exclusion Fixes
+
+- Extended water exclusion to additional enclosed driver and passenger cockpit variants.
+- Corrected underwater oxygen depletion, visor effects and breathing audio while occupying completed enclosed cockpits.
+- Open cockpits and unfinished cockpit blocks retain their native behaviour.
+
+#### Underwater Construction — New Feature
+
+Build dry, habitable structures beneath the ocean using existing Planet Nomads construction blocks.
+
+- Compatible, fully welded structural blocks generate protected interior volumes where their perpendicular projections overlap. No new construction blocks, airtight rooms or sealed doors are required.
+- Players can walk, build and interact with machinery and storage normally inside protected underwater areas. Swimming, underwater visual effects and oxygen depletion are suppressed within these volumes.
+- Water entry and exit sounds and environmental audio transition naturally at protected boundaries.
+- Protected interiors also provide breathable environments above the planet's natural atmospheric limit.
+- Wheels, floaters and hover pads recognise protected interiors, allowing normal vehicle operation in submerged garages and transport tunnels.
+- Protected volumes move with their parent rigid construction grid, opening up possibilities for mobile underwater habitats and submersibles. Independently articulated grids generate their own volumes.
+- Existing constructions and Replicator blueprints automatically benefit from the system. Volumes are regenerated when qualifying construction geometry changes.
+
+Protected interiors are geometry-based, not a flooding or pressure simulation. Open doors do not invalidate a protected volume. Cockpit occupancy alone does not remove water effects from external vehicle components.
+
+The system derives its volumes locally from existing construction data, with negligible observed performance overhead and no additional dedicated-server simulation or network synchronisation.
+
+Underwater bases, garages and vehicle tunnels have been demonstrated in gameplay. More elaborate mobile habitats and submersibles are possibilities for players to explore.
+
+See [What's new in 0.4.29](../README.md#whats-new-in-0429).
+
+### Previous: multiplayer client/server 0.4.24 bundled improvements — Shared Planetary Mapping
 
 Radar scans now reveal terrain for everyone on the server. Discovered coverage is shared and persists across player rejoins and server restarts. Newly joining players receive the accumulated coverage automatically.
 
@@ -108,7 +136,7 @@ Resolves [Issue #83 — Map not saved](https://github.com/fistmaster2k4/Planet-N
 
 All previous multiplayer improvements, including the Go Away Gun, are retained.
 
-See [What's new in 0.4.24](../README.md#whats-new-in-0424).
+See [the 0.4.24 release notes](../README.md#previous-release-0424).
 
 ### Previous: multiplayer client/server 0.4.23 bundled improvements — Go Away Gun
 
@@ -343,8 +371,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.24 update](../README.md#whats-new-in-0424).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.29 update](../README.md#whats-new-in-0429).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.24, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.29, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
