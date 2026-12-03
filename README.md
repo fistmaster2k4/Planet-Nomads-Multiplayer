@@ -34,6 +34,10 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 ### Shared Planetary Mapping
 
+<p align="center">
+<img width="632" height="356" alt="image" src="https://github.com/user-attachments/assets/c7e5b8cc-a13a-46ed-98fd-4c38a7369094" />
+</p>
+
 Radar scans now reveal terrain for everyone on the server. Discovered coverage is shared and persists across player rejoins and server restarts. Newly joining players receive the accumulated coverage automatically.
 
 - Use an operational, powered radar as normal to survey the surrounding terrain.
