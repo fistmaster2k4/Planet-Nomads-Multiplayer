@@ -4,9 +4,9 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.23**, supplied with multiplayer client **0.4.23** and Manager **0.1.52**. Update both client and server together.
+The current bundled dedicated server is **0.4.24**, supplied with multiplayer client **0.4.24** and Manager **0.1.53**. Update both client and server together.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.23. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.24. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
@@ -14,13 +14,30 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.52, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.53, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.23 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.23 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.24 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.24 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
+
+### Shared planetary mapping in 0.4.24
+
+Radar scans now reveal terrain for everyone on the server. Discovered coverage is shared and persists across player rejoins and server restarts. Newly joining players receive the accumulated coverage automatically.
+
+- Use an operational, powered radar as normal to survey the surrounding terrain.
+- The single custom map waypoint is shared and persistent. Placing, moving or removing it updates the waypoint for all players.
+- Quest POIs and exploration discoveries remain player-specific. Physical beacons retain their existing functionality.
+- Only new discovery coverage is transmitted and stored; duplicate and redundant scan coverage is eliminated.
+- Clients generate their own map imagery using the native terrain renderer, with reusable local caching. Map generation does not delay entry into gameplay.
+- No continuous map synchronisation or server-side image generation is required.
+
+Resolves [Issue #83 — Map not saved](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/83). Shared radar coverage, the shared waypoint, rejoin and server restart persistence have been verified in multiplayer gameplay.
+
+All previous multiplayer improvements, including the Go Away Gun, are retained.
+
+The server retains discovered coverage as native world-space centres and radii, rather than rendered map images or a history of radar activations. Unchanged coverage requires no further discovery writes or broadcasts. Keep mapping state with the rest of the world when making backups.
 
 ### Go Away Gun — Server Administration Tool in 0.4.23
 
@@ -119,7 +136,7 @@ Missing loot in surviving wreck, monument and present containers is restored aut
 
 ### Manufacturing stability (introduced in 0.4.4)
 
-Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.23 clients.
+Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.24 clients.
 
 ### Vehicle authority and cockpit stability (introduced in 0.4.2)
 
@@ -193,7 +210,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.23. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.24. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
