@@ -2,11 +2,11 @@
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
-## Windows — Multiplayer Manager 0.1.52
+## Windows — Multiplayer Manager 0.1.53
 
 ![INSTALL screen](images/install.jpg)
 
-1. Download the **0.1.52 Manager installer** from [GitHub Releases](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/releases) and run the setup executable.
+1. Download the **0.1.53 Manager installer** from [GitHub Releases](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/releases) and run the setup executable.
 2. Open **Planet Nomads Multiplayer Manager** using its desktop icon or Start Menu shortcut.
 3. Under **INSTALL**, choose the component you want:
    - **INSTALL CLIENT** — select your existing Planet Nomads game folder (containing `PlanetNomads.exe`), enter your player name, then install.
@@ -21,9 +21,9 @@ Three ready-to-play starter worlds are included: Day1, Day2 and Day3. See [start
 
 ## Standalone client — manual installation
 
-The [standalone client releases](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/releases) provide the client without the Manager. Choose the **0.4.23 Standalone Client** package. A matching **0.4.23 dedicated server** is required.
+The [standalone client releases](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/releases) provide the client without the Manager. Choose the **0.4.24 Standalone Client** package. A matching **0.4.24 dedicated server** is required.
 
-1. Download the standalone client ZIP from the **0.4.23 Standalone Client** release.
+1. Download the standalone client ZIP from the **0.4.24 Standalone Client** release.
 2. Open the Planet Nomads installation folder containing `PlanetNomads.exe`.
 3. Extract the ZIP **directly into that folder**, preserving its directory structure. It includes BepInEx, the matching multiplayer and TNet plugins, configuration files, Doorstop, `winhttp.dll`, and the `version.txt` file required for game version 1.0.7.2 compatibility (including GOG installations).
 4. Launch the game and select **Multiplayer** on the main menu.
@@ -48,7 +48,7 @@ The Replicator exports blueprints into the local `UserConstructions` folder on b
 
 ## Updates and removal
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.23. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.24. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ![Separate client and server update controls in Manager](images/manager-install-0.1.24.png)
 
@@ -58,12 +58,13 @@ The INSTALL screen has separate client and server destinations. Once a component
 - The manager detects the client and server independently. **UPDATE CLIENT** or **UPDATE SERVER** appears when the included version is newer than the installed component.
 - Updating one component leaves the other unchanged.
 - If managed files have changed outside the Manager, the Manager detects those changes and handles confirmation and backup before replacement. 
-- **Manager 0.1.52 includes client and dedicated server 0.4.23.** Update both components together.
+- **Manager 0.1.53 includes client and dedicated server 0.4.24.** Update both components together.
+- Radar coverage and the single custom waypoint are now shared and persistent. Clients render their own maps without delaying gameplay entry. See [Shared Planetary Mapping](../README.md#shared-planetary-mapping).
 - The Go Away Gun is automatically available to server administrators. See the [tool acquisition and controls](../README.md#go-away-gun--server-administration-tool).
 - Existing affected Creative generators are automatically corrected during startup or registration; no dismantling is required.
 - Missing presentation settings are automatically added to existing `server.cfg` files by the Manager. Existing values are preserved. See [presentation settings](SERVER.md#presentation-settings-in-0420).
 - Missing exploration loot in affected existing worlds is repaired automatically when the updated server starts. No manual database repair is required.
-- Keep a backup of old worlds for use with their matching older release. When upgrading from before 0.4.0, start a fresh world using the bundled templates or a newly created vanilla world. Existing 0.4.x worlds can be retained. See [What's new in 0.4.23](../README.md#whats-new-in-0423).
+- Keep a backup of old worlds for use with their matching older release. When upgrading from before 0.4.0, start a fresh world using the bundled templates or a newly created vanilla world. Existing 0.4.x worlds can be retained. See [What's new in 0.4.24](../README.md#whats-new-in-0424).
 - **UNINSTALL** removes manager-managed client/server files while preserving saved worlds and unrelated files. Modified managed files may be retained.
 - Windows **Uninstall** removes the manager application and shortcuts.
 
@@ -73,10 +74,10 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.52, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.53, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.23 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.23 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.24 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.24 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
