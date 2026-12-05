@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.55** |
-| Multiplayer client mod | **0.4.30** |
-| Dedicated server | **0.4.30** |
+| Multiplayer Manager | **0.1.56** |
+| Multiplayer client mod | **0.4.34** |
+| Dedicated server | **0.4.34** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,36 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.30
+## What's new in 0.4.34
+
+### Mining and Resource Extraction Fixes
+
+- Fixed mining rigs failing to extract resources despite having power and being positioned over valid ore deposits.
+- Existing affected mining rigs automatically recover without needing dismantling or replacement.
+- Restored the **Estimated Yield per Hour** display. Mining output continues to respect the world's gathering settings.
+- Corrected removal issues affecting mining rigs, legacy miners, water pumps and biomass miners.
+- Removed persistent warnings relating to machinery that has already been dismantled.
+
+### Water Purifier Fixes
+
+- Fixed a server crash when connecting water purifiers to electrical networks, as reported in [Issue #92](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/92).
+- Water pumps and purifiers now operate correctly together through connected conveyor and electrical networks.
+- Worlds affected by this specific failure are automatically repaired when the updated server starts, preserving existing connections, inventories and manufacturing progress.
+
+### User Interface Improvements
+
+- Shortened warning banners and replaced technical terminology with player-friendly messages.
+- Prevented repeated identical save-failure warnings from flooding the screen.
+
+All previous multiplayer improvements are retained, including underwater construction and pipe network recovery.
+
+Thanks to **Cuddly-Robot** for continued testing and bug reports.
+
+**Manager 0.1.56 includes matching multiplayer client and dedicated server 0.4.34.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.34. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.30
 
 ### Pipe Network Persistence and Server Stability
 
@@ -48,9 +77,7 @@ Thanks to **Cuddly-Robot** for the diagnostic report. The reproduced defect matc
 
 All underwater construction, protected interior, vehicle movement and cockpit improvements introduced in 0.4.29 are retained.
 
-**Manager 0.1.55 includes matching multiplayer client and dedicated server 0.4.30.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.30. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.55 included matching multiplayer client and dedicated server 0.4.30.**
 
 ## Previous release: 0.4.29
 
@@ -331,7 +358,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.30 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.34 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -344,7 +371,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.30 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.34 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
