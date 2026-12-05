@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.56** |
-| Multiplayer client mod | **0.4.34** |
-| Dedicated server | **0.4.34** |
+| Multiplayer Manager | **0.1.57** |
+| Multiplayer client mod | **0.4.36** |
+| Dedicated server | **0.4.36** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,28 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.34
+## What's new in 0.4.36
+
+### Construction and Server Stability Fixes
+
+- Fixed a server crash when machinery construction failed because the required materials could not be deducted, as reported in [Issue #95](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/95).
+- Incomplete machinery no longer operates as a completed machine after a failed construction payment.
+- Worlds affected by this specific crash are automatically repaired on server startup, preserving inventories and manufacturing progress.
+
+### Electrical Connection Fixes
+
+- Fixed wiring changes not being saved when disconnecting devices using the disconnect icon.
+- Both radial menu and terminal disconnect controls now update the server, so disconnected wiring remains disconnected when players rejoin.
+
+All previous multiplayer improvements are retained, including underwater construction, mining and water purifier fixes.
+
+Thanks to **Cuddly-Robot** for supplying the affected world and diagnostic logs.
+
+**Manager 0.1.57 includes matching multiplayer client and dedicated server 0.4.36.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.36. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.34
 
 ### Mining and Resource Extraction Fixes
 
@@ -55,9 +76,7 @@ All previous multiplayer improvements are retained, including underwater constru
 
 Thanks to **Cuddly-Robot** for continued testing and bug reports.
 
-**Manager 0.1.56 includes matching multiplayer client and dedicated server 0.4.34.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.34. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.56 included matching multiplayer client and dedicated server 0.4.34.**
 
 ## Previous release: 0.4.30
 
@@ -358,7 +377,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.34 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.36 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -371,7 +390,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.34 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.36 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
