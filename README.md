@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.60** |
-| Multiplayer client mod | **0.4.41** |
-| Dedicated server | **0.4.41** |
+| Multiplayer Manager | **0.1.61** |
+| Multiplayer client mod | **0.4.42** |
+| Dedicated server | **0.4.42** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,23 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.41
+## What's new in 0.4.42
+
+### Construction and Storage Network Fixes
+
+- Fixed containers failing to complete welding when connected directly to printers or conveyor networks, as reported in [Issue #107](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/107).
+- Corrected construction material payment handling when automatic conveyor connections are established.
+- Containers and conveyors can now be welded in any order.
+- Fully welded containers remain independently accessible when separated by unfinished containers or conveyors.
+- Storage networks automatically merge when connecting components are fully welded and separate when connecting components are unwelded, without affecting stored inventories.
+
+All previous multiplayer improvements are retained, including the Take All inventory fixes, Admin Replicator and Admin Mode.
+
+**Manager 0.1.61 includes matching multiplayer client and dedicated server 0.4.42.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.42. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.41
 
 ### Inventory Fixes
 
@@ -42,9 +58,7 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 All previous multiplayer improvements are retained, including the Admin Replicator and Admin Mode.
 
-**Manager 0.1.60 includes matching multiplayer client and dedicated server 0.4.41.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.41. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.60 included matching multiplayer client and dedicated server 0.4.41.**
 
 ## Previous release: 0.4.40
 
