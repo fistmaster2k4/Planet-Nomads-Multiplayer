@@ -35,6 +35,9 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 ### Admin Replicator
 
 Administrators can now instantly print fully welded constructions without consuming materials in Survival and Free Roam.
+<p align="center">
+<img width="873" height="667" alt="image" src="https://github.com/user-attachments/assets/a9dc6403-51d6-432e-870a-a3d086a1d1af" />
+</p>
 
 - New administrator-exclusive **ADMIN** tab within the Replicator, using existing locally stored blueprints.
 - Zero material cost, with electrical connections, conveyor networks and block settings retained.
@@ -52,6 +55,9 @@ While connected to a multiplayer server as an administrator, press **ESC → Opt
 - The Replicator's ADMIN tab is hidden while Admin Mode is disabled.
 - Administrator permissions, inventory items and hotbar assignments remain unchanged.
 - Click **OK** to apply the setting immediately, without reconnecting. Preferences are retained between sessions.
+<p align="center">
+<img width="418" height="340" alt="image" src="https://github.com/user-attachments/assets/fee2329e-1590-4f5a-9412-36ffdea1943a" />
+</p>
 
 ### Blueprint Improvements
 
