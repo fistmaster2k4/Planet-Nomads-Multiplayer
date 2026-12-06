@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.57** |
-| Multiplayer client mod | **0.4.36** |
-| Dedicated server | **0.4.36** |
+| Multiplayer Manager | **0.1.58** |
+| Multiplayer client mod | **0.4.38** |
+| Dedicated server | **0.4.38** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,37 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.36
+## What's new in 0.4.38
+
+### Inventory Performance Improvements
+
+- Significantly improved inventory opening times, particularly for machines and containers connected to large conveyor networks.
+- Connected inventories are retrieved together, eliminating lengthy sequential requests when opening and closing inventory interfaces.
+- Live inventory updates remain synchronised between players.
+
+### Blueprint and Construction Fixes
+
+- Fixed a server crash when importing water purifiers with oversized saved production queues, as reported in [Issue #99](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/99).
+- Fixed duplicate functional block identities occurring when constructions are split or blocks are moved.
+- Improved construction loading to prevent premature resource checks from causing client crashes or stalled loading screens.
+- Corrected imported manufacturing queues to ensure materials are consumed before unpaid production begins.
+- Existing worlds affected by the corrected persistence failures can recover automatically, preserving inventories and paid manufacturing progress.
+
+### Blueprint Compatibility
+
+Planet Nomads Multiplayer supports vanilla construction blocks. Workshop blueprints containing modified block properties, oversized container capacities or altered machine behaviour remain unsupported.
+
+If you wish to use a blueprint with modified blocks, open it in single player, remove the modded objects and re-export after replacing them with vanilla blocks.
+
+All previous multiplayer improvements are retained.
+
+Thanks to **Cuddly-Robot** for supplying the affected world and helping identify the large conveyor network performance issue.
+
+**Manager 0.1.58 includes matching multiplayer client and dedicated server 0.4.38.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.38. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.36
 
 ### Construction and Server Stability Fixes
 
@@ -47,9 +77,7 @@ All previous multiplayer improvements are retained, including underwater constru
 
 Thanks to **Cuddly-Robot** for supplying the affected world and diagnostic logs.
 
-**Manager 0.1.57 includes matching multiplayer client and dedicated server 0.4.36.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.36. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.57 included matching multiplayer client and dedicated server 0.4.36.**
 
 ## Previous release: 0.4.34
 
@@ -377,7 +405,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.36 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.38 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -390,7 +418,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.36 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.38 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
