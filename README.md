@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.59** |
-| Multiplayer client mod | **0.4.40** |
-| Dedicated server | **0.4.40** |
+| Multiplayer Manager | **0.1.60** |
+| Multiplayer client mod | **0.4.41** |
+| Dedicated server | **0.4.41** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,23 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.40
+## What's new in 0.4.41
+
+### Inventory Fixes
+
+- Fixed the **Take All** button transferring only one stack at a time, as reported in [Issue #102](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/102).
+- Take All now transfers as many items as the player's inventory can accommodate in one click, filling existing stacks and available slots.
+- Excess items remain safely in the source container.
+- Fixed incorrect "Inventory Full" notifications when space is still available.
+- Fixed a server crash that could occur during inventory transfers in newly created worlds.
+
+All previous multiplayer improvements are retained, including the Admin Replicator and Admin Mode.
+
+**Manager 0.1.60 includes matching multiplayer client and dedicated server 0.4.41.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.41. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.40
 
 ### Admin Replicator
 
@@ -69,9 +85,7 @@ Updated Multiplayer Manager credits.
 
 All previous multiplayer improvements are retained.
 
-**Manager 0.1.59 includes matching multiplayer client and dedicated server 0.4.40.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.40. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.59 included matching multiplayer client and dedicated server 0.4.40.**
 
 ## Previous release: 0.4.38
 
@@ -449,7 +463,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.40 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.41 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -462,7 +476,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.40 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.41 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
