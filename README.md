@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.58** |
-| Multiplayer client mod | **0.4.38** |
-| Dedicated server | **0.4.38** |
+| Multiplayer Manager | **0.1.59** |
+| Multiplayer client mod | **0.4.40** |
+| Dedicated server | **0.4.40** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,44 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.38
+## What's new in 0.4.40
+
+### Admin Replicator
+
+Administrators can now instantly print fully welded constructions without consuming materials in Survival and Free Roam.
+
+- New administrator-exclusive **ADMIN** tab within the Replicator, using existing locally stored blueprints.
+- Zero material cost, with electrical connections, conveyor networks and block settings retained.
+- Empty containers and generators, fully charged batteries and no inherited manufacturing work.
+
+Replace damaged vehicles, restore player buildings or provide community infrastructure without switching the world to Creative mode.
+
+### Admin Mode
+
+Administrators can temporarily disable their administrative tools and enjoy normal gameplay.
+
+While connected to a multiplayer server as an administrator, press **ESC → Options → Gameplay → ADMIN MODE**. This option is only available from the in-game Escape menu while connected to a server, not from the main menu or in single player.
+
+- Disabling Admin Mode makes the Go Away Gun unusable and greys out its inventory and hotbar icons.
+- The Replicator's ADMIN tab is hidden while Admin Mode is disabled.
+- Administrator permissions, inventory items and hotbar assignments remain unchanged.
+- Click **OK** to apply the setting immediately, without reconnecting. Preferences are retained between sessions.
+
+### Blueprint Improvements
+
+Newly printed blueprints in Survival and Free Roam no longer inherit saved manufacturing queues or partially completed production work, preventing unsupported production quantities from being imported. Creative mode retains its existing behaviour.
+
+### Multiplayer Manager
+
+Updated Multiplayer Manager credits.
+
+All previous multiplayer improvements are retained.
+
+**Manager 0.1.59 includes matching multiplayer client and dedicated server 0.4.40.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.40. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.38
 
 ### Inventory Performance Improvements
 
@@ -59,9 +96,7 @@ All previous multiplayer improvements are retained.
 
 Thanks to **Cuddly-Robot** for supplying the affected world and helping identify the large conveyor network performance issue.
 
-**Manager 0.1.58 includes matching multiplayer client and dedicated server 0.4.38.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.38. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.58 included matching multiplayer client and dedicated server 0.4.38.**
 
 ## Previous release: 0.4.36
 
@@ -408,7 +443,7 @@ Rapidly toggling electrical switches may still occasionally desynchronise connec
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.38 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.40 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -421,7 +456,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.38 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.40 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 See the [blueprint recovery guide](docs/BLUEPRINTS.md#recovering-constructions-after-a-disconnection) for more information.
 
@@ -661,6 +696,7 @@ The Manager provides independent client and dedicated-server installation and up
 - Protected underwater and high-altitude interiors using existing construction blocks, with enclosed cockpit water exclusion and vehicle environmental corrections.
 - Shared persistent radar mapping and a single shared custom map waypoint, with individual quest POI discoveries.
 - Administrator-only Go Away Gun for freezing, unfreezing and permanently removing complete constructions.
+- Admin Replicator for free, fully welded blueprint placement in Survival and Free Roam, with an in-game Admin Mode toggle.
 - Game launch from the manager, with the server console left visible. Steam installations launch through Steam; GOG installations launch directly.
 
 ## Current limitations
