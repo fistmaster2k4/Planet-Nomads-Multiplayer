@@ -37,6 +37,9 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 - Significantly improved inventory opening times, particularly for machines and containers connected to large conveyor networks.
 - Connected inventories are retrieved together, eliminating lengthy sequential requests when opening and closing inventory interfaces.
 - Live inventory updates remain synchronised between players.
+<p align="center">
+<img width="960" height="540" alt="20261206102343_1" src="https://github.com/user-attachments/assets/f7690c9b-e54b-4dee-8276-ee43001048f6" />
+</p>
 
 ### Blueprint and Construction Fixes
 
