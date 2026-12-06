@@ -680,6 +680,10 @@ The Manager provides independent client and dedicated-server installation and up
 
 **Manager requirements:** Windows 10/11 and .NET 8 Desktop Runtime (x64). A Planet Nomads 1.0.7.2 installation is required to install the client, but not to install the dedicated server.
 
+## Credits
+
+- **Cuddly-Robot — Independent QA and blueprint abuse specialist.** Special thanks for extensive multiplayer testing, detailed bug reports, supplying affected world saves and pushing the game to its limits with some truly ridiculous constructions. His unique brand of stress testing has helped make multiplayer more stable and responsive for everyone.
+
 ## Optional companion control panel — ROCCAT Power-Grid
 
 Turn an Android phone or tablet into an external Planet Nomads control panel using [Power-Grid Rescue](https://github.com/fistmaster2k4/Power-Grid-Rescue).
