@@ -4,9 +4,9 @@
 
 Planet Nomads can export construction blueprints locally through the **Replicator**, including on GOG. Steam Workshop publishing is optional: the local blueprint folder can be shared directly.
 
-## Printing blueprints in multiplayer — 0.4.36
+## Printing blueprints in multiplayer — 0.4.38
 
-With matching multiplayer client and dedicated server **0.4.36**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
+With matching multiplayer client and dedicated server **0.4.38**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
 
 In Creative mode, the fix introduced in 0.4.21 corrects missing infinite fuel in blueprint-printed generators across all seven native fuel-catalogue entries. Existing affected generators are corrected during startup or registration without dismantling; stored items are preserved and Survival fuel consumption is unchanged.
 
@@ -19,13 +19,15 @@ In Creative mode, the fix introduced in 0.4.21 corrects missing infinite fuel in
 
 Indoor lights and illuminated pylons now retain their selected colours when blueprints are printed. Physics restoration for connected vehicle assemblies has also been improved when rejoining a world.
 
-**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.57**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
+**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.58**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
 
 Steam Workshop access is not needed to use locally shared blueprint folders.
 
 Custom block names and action keybindings defined in printed blueprints are captured and shared by the dedicated server (introduced in 0.3.60). Since version 0.3.62 the server also captures small and large flight rotor settings, including idle hover, stabilisation and forward/side steering.
 
-**Custom blueprints that overwrite the properties of existing game block IDs are not supported.**
+**Custom blueprints that overwrite the properties of existing game block IDs are not supported.** Modified container capacities, altered machine behaviour and other non-vanilla block properties are outside multiplayer support.
+
+If you wish to use a blueprint with modified blocks, open it in single player, remove the modded objects and re-export after replacing them with vanilla blocks.
 
 ## Underwater construction and protected interiors — 0.4.29
 
@@ -45,7 +47,11 @@ Existing and newly printed mining rigs, water pumps and purifiers benefit from t
 
 ## Construction and electrical fixes — 0.4.36
 
-Failed construction material payments no longer cause incomplete machinery to crash the server. Electrical wiring disconnected using the radial menu or terminal disconnect icon is now saved correctly. Existing affected worlds can recover automatically on server startup without losing inventories or manufacturing progress. See [the 0.4.36 release notes](../README.md#whats-new-in-0436).
+Failed construction material payments no longer cause incomplete machinery to crash the server. Electrical wiring disconnected using the radial menu or terminal disconnect icon is now saved correctly. Existing affected worlds can recover automatically on server startup without losing inventories or manufacturing progress. See [the 0.4.36 release notes](../README.md#previous-release-0436).
+
+## Inventory and blueprint fixes — 0.4.38
+
+Connected machine and container inventories now open much faster, even on large conveyor networks. Fixed crashes and stalled loading when restoring certain constructions, oversized saved purifier queues and duplicate block identities caused by splits or moves. Existing worlds affected by the corrected persistence failures can recover on startup without losing inventories or paid manufacturing progress. See [the 0.4.38 release notes](../README.md#whats-new-in-0438).
 
 ## Administrator construction removal
 
@@ -57,7 +63,7 @@ See the [Go Away Gun instructions](../README.md#go-away-gun--server-administrati
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.36 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.38 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -70,7 +76,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.36 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.38 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 ## Local blueprint directory
 
@@ -109,6 +115,6 @@ Keep the original numbered folder name and files intact. If a folder with the sa
 
 Our Multiplayer Rover was created and tested on GOG, then published to Steam Workshop using the Steam version's Replicator. Its local exported blueprint includes the **undriven rounded cockpit (block 30004)** as well as the standard driven cockpit.
 
-**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.36**. A stock game may not recognise custom blocks. Since 0.4.17, a passenger cockpit can control the vehicle when the driver's cockpit is unoccupied. The driver takes exclusive control on entry, with control returning to a seated passenger on exit. Version 0.4.20 introduced improved first- and third-person passenger presentation without changing these control rules. Steam Workshop access is not required to share the local files.
+**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.38**. A stock game may not recognise custom blocks. Since 0.4.17, a passenger cockpit can control the vehicle when the driver's cockpit is unoccupied. The driver takes exclusive control on entry, with control returning to a seated passenger on exit. Version 0.4.20 introduced improved first- and third-person passenger presentation without changing these control rules. Steam Workshop access is not required to share the local files.
 
 This describes the native local blueprint format. For manual imports, check the blueprint appears in the receiving game's Replicator before relying on it.
