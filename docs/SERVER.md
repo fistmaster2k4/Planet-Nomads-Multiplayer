@@ -4,9 +4,9 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.42**, supplied with multiplayer client **0.4.42** and Manager **0.1.61**. Update both client and server together.
+The current bundled dedicated server is **0.4.44**, supplied with multiplayer client **0.4.44** and Manager **0.1.62**. Update both client and server together.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.42. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.44. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
@@ -14,13 +14,17 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.61, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.62, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.42 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.42 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.44 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.44 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
+
+### Blueprint and Replicator fixes in 0.4.44
+
+Standard and Admin Replicator printing now accept valid empty production properties, fixing blueprint placement failures affecting production machinery ([Issue #110](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/110)). Copied manufacturing queues and production progress are still cleared where required. Failed build attempts display one warning each, with duplicate callbacks suppressed and detailed diagnostic logging retained.
 
 ### Construction and storage network fixes in 0.4.42
 
@@ -76,7 +80,7 @@ For worlds affected by this specific duplicate-address failure, back up the comp
 
 The client now corrects enclosed cockpit water exclusion and derives protected underwater and high-altitude interiors from compatible, fully welded construction blocks. Existing construction synchronisation supplies the geometry; no new server-side room simulation, persistence database, network messages or configuration settings are required. Protected volumes are regenerated locally as construction geometry changes, and move with their parent rigid grid. Native physics leasing and server-authoritative production remain in place.
 
-Use matching 0.4.42 clients. Existing 0.4.x worlds and blueprints are supported. See [Underwater Construction](../README.md#underwater-construction--new-feature) for gameplay behaviour and limitations.
+Use matching 0.4.44 clients. Existing 0.4.x worlds and blueprints are supported. See [Underwater Construction](../README.md#underwater-construction--new-feature) for gameplay behaviour and limitations.
 
 ### Shared planetary mapping in 0.4.24
 
@@ -192,7 +196,7 @@ Missing loot in surviving wreck, monument and present containers is restored aut
 
 ### Manufacturing stability (introduced in 0.4.4)
 
-Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.42 clients.
+Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.44 clients.
 
 ### Vehicle authority and cockpit stability (introduced in 0.4.2)
 
@@ -266,7 +270,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.42. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.44. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
