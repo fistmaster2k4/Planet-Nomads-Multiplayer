@@ -4,9 +4,9 @@
 
 Planet Nomads can export construction blueprints locally through the **Replicator**, including on GOG. Steam Workshop publishing is optional: the local blueprint folder can be shared directly.
 
-## Printing blueprints in multiplayer — 0.4.44
+## Printing blueprints in multiplayer — 0.4.51
 
-With matching multiplayer client and dedicated server **0.4.44**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
+With matching multiplayer client and dedicated server **0.4.51**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
 
 Standard and Admin Replicator printing now accept valid empty production properties, fixing blueprint placement failures affecting production machinery ([Issue #110](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/110)). Copied manufacturing queues and production progress are still cleared where required. Failed build attempts display one warning each, with duplicate callbacks suppressed and detailed diagnostic logging retained.
 
@@ -23,7 +23,7 @@ In Creative mode, the fix introduced in 0.4.21 corrects missing infinite fuel in
 
 Indoor lights and illuminated pylons now retain their selected colours when blueprints are printed. Physics restoration for connected vehicle assemblies has also been improved when rejoining a world.
 
-**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.62**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
+**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.64**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
 
 Steam Workshop access is not needed to use locally shared blueprint folders.
 
@@ -71,6 +71,10 @@ See [Admin Replicator](../README.md#admin-replicator) for details.
 
 When collecting items from containers or machinery, **Take All** now transfers as much as the player's inventory can accommodate in one click. Excess items remain in the source container. This update also fixes incorrect inventory-full notifications and a server crash affecting inventory transfers in newly created worlds. See [the 0.4.41 release notes](../README.md#previous-release-0441).
 
+## Player administration — 0.4.51
+
+The Admin Tablet provides in-game player moderation and safe teleportation. Administrative equipment and Admin Replicator access respect **ADMIN MODE** and server-validated permissions. Newly promoted administrators receive their equipment immediately; demotion revokes access without removing existing tools. The Manager supports persistent player management and unbanning. See [Admin Tablet](../README.md#admin-tablet--in-game-player-administration) and [Manager administration](MANAGER.md#admin--player-management).
+
 ## Administrator construction removal
 
 The Go Away Gun introduced in 0.4.23 can freeze, unfreeze or permanently remove entire printed or manually built constructions, including articulated child grids. Aim at the construction you wish to freeze, unfreeze or remove. Left click toggles freeze physics mode; right click removes the construction after confirmation.
@@ -81,7 +85,7 @@ See the [Go Away Gun instructions](../README.md#go-away-gun--server-administrati
 
 ## Recovering constructions after a disconnection
 
-If a live multiplayer connection is lost, 0.4.44 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
+If a live multiplayer connection is lost, 0.4.51 displays **DISCONNECTED**, a brief reason and a **Backup Blueprints** option. Further progress is local and will not be saved to the server. The loaded world remains available for local recovery.
 
 To preserve newly built or modified vehicles and structures:
 
@@ -94,7 +98,7 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 **A local save is not a complete multiplayer server backup.** It does not contain all authoritative server persistence databases. Do not replace the server's world files with a disconnected client's save. Blueprint recovery preserves construction designs, not all inventories, quest progress or other server state. Server administrators should use the Manager's world backups for complete server recovery.
 
-A rejected world operation is different from a lost connection: 0.4.44 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
+A rejected world operation is different from a lost connection: 0.4.51 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
 ## Local blueprint directory
 
@@ -133,6 +137,6 @@ Keep the original numbered folder name and files intact. If a folder with the sa
 
 Our Multiplayer Rover was created and tested on GOG, then published to Steam Workshop using the Steam version's Replicator. Its local exported blueprint includes the **undriven rounded cockpit (block 30004)** as well as the standard driven cockpit.
 
-**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.44**. A stock game may not recognise custom blocks. Since 0.4.17, a passenger cockpit can control the vehicle when the driver's cockpit is unoccupied. The driver takes exclusive control on entry, with control returning to a seated passenger on exit. Version 0.4.20 introduced improved first- and third-person passenger presentation without changing these control rules. Steam Workshop access is not required to share the local files.
+**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.51**. A stock game may not recognise custom blocks. Since 0.4.17, a passenger cockpit can control the vehicle when the driver's cockpit is unoccupied. The driver takes exclusive control on entry, with control returning to a seated passenger on exit. Version 0.4.20 introduced improved first- and third-person passenger presentation without changing these control rules. Steam Workshop access is not required to share the local files.
 
 This describes the native local blueprint format. For manual imports, check the blueprint appears in the receiving game's Replicator before relying on it.
