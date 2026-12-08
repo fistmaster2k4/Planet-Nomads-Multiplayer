@@ -33,6 +33,9 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 ## What's new in 0.4.51
 
 ### Admin Tablet — In-game player administration
+<p align="center">
+<img width="440" height="224" alt="Screenshot 2026-12-08 152911" src="https://github.com/user-attachments/assets/ea0f0399-b5e5-4c37-b080-f130e04c677a" />
+</p>
 
 Administrators now receive a dedicated **Admin Tablet** with a distinctive red inventory and hotbar icon. Use it to open the native journal-style administration interface without leaving the game.
 
@@ -44,6 +47,9 @@ Administrators now receive a dedicated **Admin Tablet** with a distinctive red i
 - The tablet respects **ADMIN MODE**. Disabled administrative equipment retains a muted red inventory and hotbar icon, distinguishing it from normal equipment.
 
 ### Administrative Teleportation
+<p align="center">
+<img width="960" height="540" alt="20261208153138_1" src="https://github.com/user-attachments/assets/a08a7572-a6ca-445b-9297-34d57d3b5f90" />
+</p>
 
 Open the **TELEPORT** page of the Admin Tablet and select a connected player.
 
@@ -53,6 +59,9 @@ Open the **TELEPORT** page of the Admin Tablet and select a connected player.
 - Teleportation is blocked if either player occupies a vehicle or no safe destination can be found.
 
 ### Multiplayer Manager — Server Administration
+<p align="center">
+<img width="812" height="617" alt="image" src="https://github.com/user-attachments/assets/53e6637a-1338-4a70-8a4e-ceaa37760083" />
+</p>
 
 The Multiplayer Manager's **LAUNCH** panel now has interchangeable **SERVER CONSOLE** and **ADMIN** tabs. Switching tabs changes both the content and the lower action buttons.
 
