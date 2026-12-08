@@ -111,6 +111,8 @@ World saves and databases are not included.
 
 ### Multiplayer client/server 0.4.51 bundled improvements — Admin Tablet
 
+<img width="440" height="224" alt="Screenshot 2026-12-08 152911" src="https://github.com/user-attachments/assets/4da4b207-1c15-470e-be8e-68ca944890b3" />
+
 Administrators now receive a dedicated **Admin Tablet** with a distinctive red inventory and hotbar icon. Use it to open the native journal-style administration interface without leaving the game.
 
 - **PLAYER LIST** displays connected players in a scrollable list, with the owner and administrators highlighted in orange.
