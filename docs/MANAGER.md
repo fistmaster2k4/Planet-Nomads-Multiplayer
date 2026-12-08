@@ -60,8 +60,7 @@ Select **SERVER CONSOLE** for the live server log and its existing controls: **L
 
 ### ADMIN — Player management
 
-<img width="812" height="617" alt="Screenshot 2026-12-08 152542" src="https://github.com/user-attachments/assets/5cf28de3-cacf-4ba2-ac18-054148830497" />
-
+<img width="812" height="617" alt="image" src="https://github.com/user-attachments/assets/d289b15a-5e7a-4ad6-a45f-4ba7a6abbbef" />
 
 The Multiplayer Manager's **LAUNCH** panel now has interchangeable **SERVER CONSOLE** and **ADMIN** tabs. Switching tabs changes both the content and the lower action buttons.
 
