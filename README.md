@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.62** |
-| Multiplayer client mod | **0.4.44** |
-| Dedicated server | **0.4.44** |
+| Multiplayer Manager | **0.1.64** |
+| Multiplayer client mod | **0.4.51** |
+| Dedicated server | **0.4.51** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,51 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.44
+## What's new in 0.4.51
+
+### Admin Tablet — In-game player administration
+
+Administrators now receive a dedicated **Admin Tablet** with a distinctive red inventory and hotbar icon. Use it to open the native journal-style administration interface without leaving the game.
+
+- **PLAYER LIST** displays connected players in a scrollable list, with the owner and administrators highlighted in orange.
+- **PROMOTE** and **DEMOTE** allow the original server administrator to grant or revoke administrative privileges.
+- **KICK** disconnects a selected player. **BAN** disconnects them and prevents subsequent joins until unbanned through the Multiplayer Manager.
+- Promoted administrators receive their administrative equipment immediately. Demoted administrators retain their equipment, but it becomes unusable.
+- Promoted administrators cannot demote, kick or ban other administrators. The configured server owner is protected.
+- The tablet respects **ADMIN MODE**. Disabled administrative equipment retains a muted red inventory and hotbar icon, distinguishing it from normal equipment.
+
+### Administrative Teleportation
+
+Open the **TELEPORT** page of the Admin Tablet and select a connected player.
+
+- **TELEPORT TO** relocates the administrator to the selected player.
+- **SUMMON** brings the selected player to the administrator.
+- Both actions use the native teleportation transition and safe destination placement within a 2-metre radius.
+- Teleportation is blocked if either player occupies a vehicle or no safe destination can be found.
+
+### Multiplayer Manager — Server Administration
+
+The Multiplayer Manager's **LAUNCH** panel now has interchangeable **SERVER CONSOLE** and **ADMIN** tabs. Switching tabs changes both the content and the lower action buttons.
+
+- The scrollable player list includes all known players, whether connected, offline or banned.
+- Player names, persistent profile IDs, colour-coded roles and connection statuses are displayed. Historical names become available when those players next join.
+- **KICK**, **BAN**, **UNBAN**, **PROMOTE** and **DEMOTE** controls are enabled according to the selected player's status and permissions.
+- The configured server owner remains protected from demotion, kicking and banning.
+- Roles and bans persist across server restarts. Changes made through the Manager and the in-game tablet are reflected live.
+
+Server passwords remain available for private servers; no separate whitelist is required.
+
+### Persistent Server Administration
+
+Administrative actions are validated by the dedicated server and recorded in its logs. Roles and bans are associated with persistent authenticated player profile IDs rather than display names. Banned players receive a clear rejection message when attempting to reconnect. Unbanning is performed through **LAUNCH → ADMIN** in the Multiplayer Manager.
+
+All previous multiplayer improvements are retained, including the Go Away Gun, Admin Replicator, Admin Mode, blueprint and construction fixes.
+
+**Manager 0.1.64 includes matching multiplayer client and dedicated server 0.4.51.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.51. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.44
 
 ### Blueprint and Replicator Fixes
 
@@ -46,9 +90,7 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 All previous multiplayer improvements are retained, including the construction and storage network fixes, Take All inventory fixes, Admin Replicator and Admin Mode.
 
-**Manager 0.1.62 includes matching multiplayer client and dedicated server 0.4.44.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.44. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.62 included matching multiplayer client and dedicated server 0.4.44.**
 
 ## Previous release: 0.4.42
 
@@ -749,11 +791,12 @@ The Manager provides independent client and dedicated-server installation and up
 - Shared persistent radar mapping and a single shared custom map waypoint, with individual quest POI discoveries.
 - Administrator-only Go Away Gun for freezing, unfreezing and permanently removing complete constructions.
 - Admin Replicator for free, fully welded blueprint placement in Survival and Free Roam, with an in-game Admin Mode toggle.
+- Admin Tablet for in-game player moderation and safe player-to-player teleportation.
+- Manager ADMIN panel for persistent online/offline player management, administrative roles and bans.
 - Game launch from the manager, with the server console left visible. Steam installations launch through Steam; GOG installations launch directly.
 
 ## Current limitations
 
-- The manager does not yet have a connected-player list or kick/ban buttons.
 - Dedicated-server query is not active.
 - Some multiplayer gameplay interactions and world changes are not yet synchronised; not every vehicle configuration or persistence edge case has been exhaustively tested.
 - SteamOS/Linux client support through Proton is experimental.
