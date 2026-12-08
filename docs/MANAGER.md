@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.62
+# Multiplayer Manager 0.1.64
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,9 +11,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.62 installer includes multiplayer client **0.4.44** and dedicated server **0.4.44**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+The Manager 0.1.64 installer includes multiplayer client **0.4.51** and dedicated server **0.4.51**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.44. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.51. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -56,7 +56,21 @@ The three included [starter worlds](SERVER.md#included-starter-worlds) offer dif
 
 Start the dedicated server inside the manager without opening another console window. Its live output appears here, together with server name, version, world, status and player count. The Manager detects an existing dedicated-server process to prevent duplicate launches and lets you edit world settings when the server is stopped.
 
-Buttons: **LAUNCH SERVER**, **SAVE**, **SHUTDOWN**, **RESTART**.
+Select **SERVER CONSOLE** for the live server log and its existing controls: **LAUNCH SERVER**, **SAVE**, **SHUTDOWN**, **RESTART**.
+
+### ADMIN — Player management
+
+The Multiplayer Manager's **LAUNCH** panel now has interchangeable **SERVER CONSOLE** and **ADMIN** tabs. Switching tabs changes both the content and the lower action buttons.
+
+- The scrollable player list includes all known players, whether connected, offline or banned.
+- Player names, persistent profile IDs, colour-coded roles and connection statuses are displayed. Historical names become available when those players next join.
+- **KICK**, **BAN**, **UNBAN**, **PROMOTE** and **DEMOTE** controls are enabled according to the selected player's status and permissions.
+- The configured server owner remains protected from demotion, kicking and banning.
+- Roles and bans persist across server restarts. Changes made through the Manager and the in-game tablet are reflected live.
+
+Server passwords remain available for private servers; no separate whitelist is required.
+
+Administrative actions are validated by the dedicated server and recorded in its logs. Roles and bans are associated with persistent authenticated player profile IDs rather than display names. Banned players receive a clear rejection message when attempting to reconnect. Unbanning is performed through **LAUNCH → ADMIN** in the Multiplayer Manager.
 
 ## PLAY GAME
 
@@ -93,7 +107,31 @@ Under **OPTIONS → PLAYER PROFILE**, select **REPORT BUG** to collect informati
 
 World saves and databases are not included.
 
-### Multiplayer client/server 0.4.44 bundled improvements — Blueprint and Replicator Fixes
+### Multiplayer client/server 0.4.51 bundled improvements — Admin Tablet
+
+Administrators now receive a dedicated **Admin Tablet** with a distinctive red inventory and hotbar icon. Use it to open the native journal-style administration interface without leaving the game.
+
+- **PLAYER LIST** displays connected players in a scrollable list, with the owner and administrators highlighted in orange.
+- **PROMOTE** and **DEMOTE** allow the original server administrator to grant or revoke administrative privileges.
+- **KICK** disconnects a selected player. **BAN** disconnects them and prevents subsequent joins until unbanned through the Multiplayer Manager.
+- Promoted administrators receive their administrative equipment immediately. Demoted administrators retain their equipment, but it becomes unusable.
+- Promoted administrators cannot demote, kick or ban other administrators. The configured server owner is protected.
+- The tablet respects **ADMIN MODE**. Disabled administrative equipment retains a muted red inventory and hotbar icon, distinguishing it from normal equipment.
+
+#### Administrative Teleportation
+
+Open the **TELEPORT** page of the Admin Tablet and select a connected player.
+
+- **TELEPORT TO** relocates the administrator to the selected player.
+- **SUMMON** brings the selected player to the administrator.
+- Both actions use the native teleportation transition and safe destination placement within a 2-metre radius.
+- Teleportation is blocked if either player occupies a vehicle or no safe destination can be found.
+
+Administrative actions are validated by the dedicated server and recorded in its logs. Roles and bans are associated with persistent authenticated player profile IDs rather than display names. Banned players receive a clear rejection message when attempting to reconnect. Unbanning is performed through **LAUNCH → ADMIN** in the Multiplayer Manager.
+
+See [What's new in 0.4.51](../README.md#whats-new-in-0451).
+
+### Previous: multiplayer client/server 0.4.44 bundled improvements — Blueprint and Replicator Fixes
 
 - Fixed blueprint placement failures affecting production machinery in standard and Admin Replicator printing, as reported in [Issue #110](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/110).
 - Valid empty manufacturing states are now accepted when preparing blueprints.
@@ -107,7 +145,7 @@ World saves and databases are not included.
 
 All previous multiplayer improvements are retained.
 
-See [What's new in 0.4.44](../README.md#whats-new-in-0444).
+See [What's new in 0.4.44](../README.md#previous-release-0444).
 
 ### Previous: multiplayer client/server 0.4.42 bundled improvements — Construction and Storage Network Fixes
 
@@ -538,8 +576,8 @@ A Steam-built Workshop rover has been confirmed visible and usable from a GOG cl
 
 Client and server **0.3.34** add shared-world support for the automated **Biomass Miner**, using native terrain-contact checks for operation and displaying drilling progress, estimated yield and harvested output.
 
-This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.44 update](../README.md#whats-new-in-0444).
+This release also fixes multiplayer respawning and vehicle logout behaviour, and simplifies the pause menu to **Continue**, **Options** and **Logout**, so leaving a session no longer exits the game. See [the 0.3.34 notes](../README.md#previous-release-0334) and [the current 0.4.51 update](../README.md#whats-new-in-0451).
 
 ## Sharing blueprints
 
-Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.44, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
+Steam and GOG players can exchange locally exported Replicator constructions by ZIPping the numbered blueprint folder and extracting it into the recipient's `UserConstructions` directory. With client/server 0.4.51, structures printed through the native Replicator are synchronised and persisted by the dedicated server, including Steam Workshop blueprints. See [Blueprint sharing](BLUEPRINTS.md) for instructions and the Multiplayer Rover example.
