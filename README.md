@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.64** |
-| Multiplayer client mod | **0.4.51** |
-| Dedicated server | **0.4.51** |
+| Multiplayer Manager | **0.1.65** |
+| Multiplayer client mod | **0.4.52** |
+| Dedicated server | **0.4.52** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,24 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.51
+## What's new in 0.4.52
+
+### Deconstruction Fixes
+
+- Fixed an issue where unwelding machinery could return more construction materials than originally required.
+- Corrected material refunds when dismantling connected machinery.
+- Eliminated unnecessary construction rebuilds that could cause stuttering during deconstruction.
+- Improved cutting tool responsiveness when dismantling machinery and connected constructions.
+
+Thanks to **Cuddly-Robot** for reporting the symptoms.
+
+All previous multiplayer improvements, including the Admin Tablet, administrative teleportation and Manager ADMIN panel, are retained.
+
+**Manager 0.1.65 includes matching multiplayer client and dedicated server 0.4.52.** Update both components together.
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.52. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.51
 
 ### Admin Tablet — In-game player administration
 <p align="center">
@@ -79,9 +96,7 @@ Administrative actions are validated by the dedicated server and recorded in its
 
 All previous multiplayer improvements are retained, including the Go Away Gun, Admin Replicator, Admin Mode, blueprint and construction fixes.
 
-**Manager 0.1.64 includes matching multiplayer client and dedicated server 0.4.51.** Update both components together.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.51. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+**Manager 0.1.64 included matching multiplayer client and dedicated server 0.4.51.**
 
 ## Previous release: 0.4.44
 
