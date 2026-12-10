@@ -23,7 +23,7 @@ In Creative mode, the fix introduced in 0.4.21 corrects missing infinite fuel in
 
 Indoor lights and illuminated pylons now retain their selected colours when blueprints are printed. Physics restoration for connected vehicle assemblies has also been improved when rejoining a world.
 
-**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.65**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
+**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.66**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
 
 Steam Workshop access is not needed to use locally shared blueprint folders.
 
@@ -78,6 +78,10 @@ The Admin Tablet provides in-game player moderation and safe teleportation. Admi
 ## Deconstruction fixes — 0.4.52
 
 Corrected excess material refunds and reduced stuttering when unwelding machinery and connected constructions. Cutting resumes when the machinery is ready. See [the 0.4.52 release notes](../README.md#whats-new-in-0452).
+
+## World renewal — Manager 0.1.66
+
+Server owners can restore a world to its first-launch recovery copy through **SERVER → RENEW WORLD** while the server is shut down. Constructions and subsequent gameplay progress are reset. Locally exported Replicator blueprints remain available, as do client-side preferences. See [server world renewal](SERVER.md#renew-world). Multiplayer client and dedicated server remain at **0.4.52**.
 
 ## Administrator construction removal
 
