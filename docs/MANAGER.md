@@ -1,4 +1,4 @@
-# Multiplayer Manager 0.1.65
+# Multiplayer Manager 0.1.66
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
@@ -11,7 +11,7 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-The Manager 0.1.65 installer includes multiplayer client **0.4.52** and dedicated server **0.4.52**. Use UPDATE CLIENT and UPDATE SERVER together. Existing 0.4.x worlds can be retained; back them up before updating.
+Manager 0.1.66 is a Manager-only update. The bundled multiplayer client and dedicated server remain at **0.4.52**. If both are already installed at 0.4.52, neither component needs updating. Existing 0.4.x worlds can be retained; back them up before updating. When upgrading older multiplayer builds, use UPDATE CLIENT and UPDATE SERVER together.
 
 > **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.52. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
@@ -49,6 +49,20 @@ Click **SAVE SETTINGS** to apply changes. Restart a running server to load the s
 > **Creative mode warning:** Switching an existing Survival or Free Roam world to Creative can permanently unlock technology for that world. Switching back does not undo those unlocks. The Manager displays a warning when Creative is selected; **UNDERSTOOD** dismisses the warning without saving the settings. Back up the entire world before changing to Creative.
 
 The three included [starter worlds](SERVER.md#included-starter-worlds) offer different terrain and resource environments.
+
+### Renew World
+
+The **RENEW WORLD** button in the SERVER panel restores the selected world to its original recovery copy. A reset point is created automatically on the world's first managed launch, for both bundled and custom worlds.
+
+- Shut down the dedicated server before renewing a world.
+- Select the world in the SERVER panel and click **RENEW WORLD**.
+- Read the warning and confirm the reset to restore the saved initial state.
+- Subsequent constructions, player inventories and gameplay progression are reset.
+- Known player identities, administrator roles and bans are retained. Client-side hotbar assignments and preferences are unaffected.
+
+For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
+
+See [server world renewal](SERVER.md#renew-world) for details.
 
 ## LAUNCH
 
