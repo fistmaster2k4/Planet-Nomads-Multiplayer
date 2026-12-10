@@ -12,7 +12,7 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.65** |
+| Multiplayer Manager | **0.1.66** |
 | Multiplayer client mod | **0.4.52** |
 | Dedicated server | **0.4.52** |
 
@@ -30,6 +30,22 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
+## What's new in Manager 0.1.66
+
+### Renew World
+
+The **RENEW WORLD** button in the SERVER panel restores the selected world to its original recovery copy. A reset point is created automatically on the world's first managed launch, for both bundled and custom worlds.
+
+- Shut down the dedicated server before renewing a world.
+- Select the world in the SERVER panel and click **RENEW WORLD**.
+- Read the warning and confirm the reset to restore the saved initial state.
+- Subsequent constructions, player inventories and gameplay progression are reset.
+- Known player identities, administrator roles and bans are retained. Client-side hotbar assignments and preferences are unaffected.
+
+For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
+
+Manager 0.1.66 is a Manager-only update. The bundled multiplayer client and dedicated server remain at **0.4.52**. If both are already installed at 0.4.52, neither component needs updating.
+
 ## What's new in 0.4.52
 
 ### Deconstruction Fixes
@@ -43,7 +59,7 @@ Thanks to **Cuddly-Robot** for reporting the symptoms.
 
 All previous multiplayer improvements, including the Admin Tablet, administrative teleportation and Manager ADMIN panel, are retained.
 
-**Manager 0.1.65 includes matching multiplayer client and dedicated server 0.4.52.** Update both components together.
+**Manager 0.1.65 included matching multiplayer client and dedicated server 0.4.52.** Update both components together when upgrading from an earlier multiplayer build.
 
 > **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.52. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
