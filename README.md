@@ -33,6 +33,9 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 ## What's new in Manager 0.1.66
 
 ### Renew World
+<p align="center">
+<img width="802" height="619" alt="image" src="https://github.com/user-attachments/assets/6acaf079-8622-4ff0-859b-86259d20fa6a" />
+</p>
 
 The **RENEW WORLD** button in the SERVER panel restores the selected world to its original recovery copy. A reset point is created automatically on the world's first managed launch, for both bundled and custom worlds.
 
