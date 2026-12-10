@@ -4,9 +4,23 @@
 
 ![SERVER screen](images/server.jpg)
 
-The current bundled dedicated server is **0.4.52**, supplied with multiplayer client **0.4.52** and Manager **0.1.65**. Update both client and server together.
+Manager 0.1.66 is a Manager-only update. The bundled multiplayer client and dedicated server remain at **0.4.52**. If both are already installed at 0.4.52, neither component needs updating. When upgrading older multiplayer builds, update both components together.
 
 > **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.52. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Renew World
+
+The **RENEW WORLD** button in the SERVER panel restores the selected world to its original recovery copy. A reset point is created automatically on the world's first managed launch, for both bundled and custom worlds.
+
+- Shut down the dedicated server before renewing a world.
+- Select the world in the SERVER panel and click **RENEW WORLD**.
+- Read the warning and confirm the reset to restore the saved initial state.
+- Subsequent constructions, player inventories and gameplay progression are reset.
+- Known player identities, administrator roles and bans are retained. Client-side hotbar assignments and preferences are unaffected.
+
+For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
+
+Renewal is optional; installing Manager 0.1.66 does not reset any world. Existing 0.4.x worlds remain compatible.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
@@ -14,7 +28,7 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.65, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.66, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
 5. Select **INSTALL SERVER** to install 0.4.52 with clean Day1, Day2 and Day3 starter worlds.
 6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.52 before connecting.
