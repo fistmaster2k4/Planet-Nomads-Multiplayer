@@ -4,9 +4,9 @@
 
 ![SERVER screen](images/server.jpg)
 
-Manager 0.1.66 is a Manager-only update. The bundled multiplayer client and dedicated server remain at **0.4.52**. If both are already installed at 0.4.52, neither component needs updating. When upgrading older multiplayer builds, update both components together.
+Manager 0.1.67 bundles matching multiplayer client and dedicated server **0.4.66**. Update both components together.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.52. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.66. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Renew World
 
@@ -20,7 +20,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Renewal is optional; installing Manager 0.1.66 does not reset any world. Existing 0.4.x worlds remain compatible.
+Renewal is optional; installing Manager 0.1.67 does not reset any world. Existing 0.4.x worlds remain compatible.
 
 ## Clean server installation (upgrading from before 0.4.0)
 
@@ -28,13 +28,21 @@ Only servers upgrading from before 0.4.0 require fresh worlds. For those servers
 
 1. Shut down the dedicated server using **LAUNCH → SHUTDOWN**.
 2. Back up the entire existing server folder (including Saves and any custom configuration) to a separate location if you want to retain your old worlds.
-3. In Multiplayer Manager 0.1.66, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
+3. In Multiplayer Manager 0.1.67, open **INSTALL**, select the existing server installation and use the server's **UNINSTALL** control. Do not uninstall the game client.
 4. Uninstalling may preserve saved worlds and other unmanaged files. Move any remaining old server folder to a separate archive location, or choose a new empty server installation directory. Do not reinstall over retained old world databases.
-5. Select **INSTALL SERVER** to install 0.4.52 with clean Day1, Day2 and Day3 starter worlds.
-6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.52 before connecting.
+5. Select **INSTALL SERVER** to install 0.4.66 with clean Day1, Day2 and Day3 starter worlds.
+6. Under **SERVER**, select a fresh world, configure your server settings and click **SAVE SETTINGS**. Update the multiplayer client to 0.4.66 before connecting.
 7. Launch the server normally.
 
 **Do not copy older multiplayer world databases back into the new installation.** Retain old backups only for use with their matching older server version. A clean server installation does not require uninstalling Planet Nomads or deleting local blueprints.
+
+### Industrial-scale performance and stability in 0.4.66
+
+The dedicated server retains authoritative production, inventory and electrical simulation. Player event subscriptions and server event listeners scope machinery updates to relevant players, while improved inventory processing reduces client stuttering around large factories. Server production settlement and database operations have also been optimised.
+
+Startup recovery now reconciles the restored world clock with committed simulation state after an unexpected shutdown. An electrical simulation precision issue that could terminate the server has been corrected. Existing 0.4.x worlds are supported; back up the complete world folder before updating.
+
+See [the 0.4.66 release notes](../README.md#whats-new-in-0466).
 
 ### Deconstruction fixes in 0.4.52
 
@@ -104,7 +112,7 @@ For worlds affected by this specific duplicate-address failure, back up the comp
 
 The client now corrects enclosed cockpit water exclusion and derives protected underwater and high-altitude interiors from compatible, fully welded construction blocks. Existing construction synchronisation supplies the geometry; no new server-side room simulation, persistence database, network messages or configuration settings are required. Protected volumes are regenerated locally as construction geometry changes, and move with their parent rigid grid. Native physics leasing and server-authoritative production remain in place.
 
-Use matching 0.4.52 clients. Existing 0.4.x worlds and blueprints are supported. See [Underwater Construction](../README.md#underwater-construction--new-feature) for gameplay behaviour and limitations.
+Use matching 0.4.66 clients. Existing 0.4.x worlds and blueprints are supported. See [Underwater Construction](../README.md#underwater-construction--new-feature) for gameplay behaviour and limitations.
 
 ### Shared planetary mapping in 0.4.24
 
@@ -220,7 +228,7 @@ Missing loot in surviving wreck, monument and present containers is restored aut
 
 ### Manufacturing stability (introduced in 0.4.4)
 
-Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.52 clients.
+Fixed a production issue when machine output is blocked or storage is full. Existing 0.4.x worlds can be retained; use matching 0.4.66 clients.
 
 ### Vehicle authority and cockpit stability (introduced in 0.4.2)
 
@@ -294,7 +302,7 @@ The automated Biomass Miner now works in shared multiplayer worlds. Position it 
 
 ## Included starter worlds
 
-The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.52. Each has different terrain settings.
+The dedicated server includes three pre-generated starter worlds. For a new installation or an upgrade from before 0.4.0, use fresh bundled templates. Existing 0.4.x worlds can continue on 0.4.66. Each has different terrain settings.
 
 | World | Terrain and starting conditions | Ideal for |
 | --- | --- | --- |
