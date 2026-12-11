@@ -45,12 +45,12 @@ Existing production, electrical, inventory and vehicle functionality is retained
 
 Testing with a community-supplied world containing over 8,500 construction blocks demonstrated a reduction of over **99% in measured peak client inventory processing time**, with dramatically smoother gameplay around large industrial facilities.
 <p align="center">
-<img width="960" height="170" alt="image" src="https://github.com/user-attachments/assets/6bc65c41-7b80-4da5-a00e-f65635395406" />
+<img width="960" height="170" alt="image" src="https://github.com/user-attachments/assets/6bc65c41-7b80-4da5-a00e-f65635395406" /></br>
 <sub><i>Server & Client profile performance before update</i></sub>
 </p>
 
 <p align="center">
-<img width="960" height="189" alt="image" src="https://github.com/user-attachments/assets/790e8d26-b222-43a4-b2d7-f8766689e579" />
+<img width="960" height="189" alt="image" src="https://github.com/user-attachments/assets/790e8d26-b222-43a4-b2d7-f8766689e579" /></br>
 <sub><i>Server & Client profile performance after update</i></sub>
 </p>
 
