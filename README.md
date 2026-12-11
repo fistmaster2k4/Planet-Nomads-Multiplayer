@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.66** |
-| Multiplayer client mod | **0.4.52** |
-| Dedicated server | **0.4.52** |
+| Multiplayer Manager | **0.1.67** |
+| Multiplayer client mod | **0.4.66** |
+| Dedicated server | **0.4.66** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,33 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.66
+
+### Industrial-Scale Performance & Stability Update
+
+- Dramatically reduced client-side stuttering around large factories and automated production facilities.
+- Implemented player event subscriptions and server event listener handling, reducing unnecessary updates from distant machinery.
+- Optimised inventory processing, resource availability calculations and electrical network processing.
+- Improved server-side production efficiency and database operations, reducing contention between simulation and networking.
+- Improved world recovery following unexpected shutdowns, including world clock and production state synchronisation.
+- Corrected an electrical simulation precision issue that could cause unexpected server termination.
+
+Existing production, electrical, inventory and vehicle functionality is retained. Factories continue operating authoritatively on the server while clients receive relevant state updates.
+
+Testing with a community-supplied world containing over 8,500 construction blocks demonstrated a reduction of over **99% in measured peak client inventory processing time**, with dramatically smoother gameplay around large industrial facilities.
+
+Special thanks to **Cuddly-Robot** for supplying the nightmarish world, which proved invaluable in identifying and resolving these performance bottlenecks.
+
+Planet Nomads isn't Factorio... but we're beginning to wonder!
+
+### Multiplayer Manager 0.1.67
+
+Improved automatic player profile backup reliability and resolved an exception that could occur during backups following player disconnection.
+
+**Manager 0.1.67 includes matching multiplayer client and dedicated server 0.4.66.**
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.66. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## What's new in Manager 0.1.66
 
@@ -47,7 +74,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 is a Manager-only update. The bundled multiplayer client and dedicated server remain at **0.4.52**. If both are already installed at 0.4.52, neither component needs updating.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.67.
 
 ## What's new in 0.4.52
 
@@ -63,8 +90,6 @@ Thanks to **Cuddly-Robot** for reporting the symptoms.
 All previous multiplayer improvements, including the Admin Tablet, administrative teleportation and Manager ADMIN panel, are retained.
 
 **Manager 0.1.65 included matching multiplayer client and dedicated server 0.4.52.** Update both components together when upgrading from an earlier multiplayer build.
-
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.52. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## Previous release: 0.4.51
 
