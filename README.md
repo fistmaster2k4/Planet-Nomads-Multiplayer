@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.67** |
-| Multiplayer client mod | **0.4.66** |
-| Dedicated server | **0.4.66** |
+| Multiplayer Manager | **0.1.68** |
+| Multiplayer client mod | **0.4.67** |
+| Dedicated server | **0.4.67** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,25 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.67
+
+### Vehicle, Mining & Persistence Fixes
+
+- Fixed partially welded components and their dormant connections incorrectly preventing entry into otherwise functional vehicles.
+- Mining rigs now synchronise material exclusions selected through the native **Expected Yield** icons. With all exclusions off, all available resource types can be mined. Filter settings are retained by the server and shared with other players.
+- Fixed map and HUD markers reappearing for dismantled quest beacons ([Issue #122](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/122)).
+- Fixed consumed items, including journal tablets used directly from server-owned storage, reappearing after reconnecting.
+
+### Multiplayer Manager 0.1.68 — Factory processing and shutdown
+
+When shutting down a server, the world clock pauses. If factory simulation work is still owed up to that paused time, the Manager presents an integrated choice: finish processing before shutdown, or preserve the outstanding work for the next startup. Ordinary queued manufacturing orders and machines blocked by full storage are not treated as a backlog. Neither choice cancels orders or discards resources. If work is deferred, the next startup displays a processing panel until initialisation finishes. Server logs record backlog detection, the administrator's choice and settlement progress, including the active factory domain. An incomplete assessment is distinguished from confirmed deferred work. Long startup delays are not claimed to be resolved by this update.
+
+**Manager 0.1.68 includes matching multiplayer client and dedicated server 0.4.67.**
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.67. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+Thanks to **Cuddly-Robot** for continued testing and reporting issues ([#121](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/121), [#122](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/122)).
 
 ## What's new in 0.4.66
 
@@ -83,7 +102,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.67.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.68.
 
 ## What's new in 0.4.52
 
