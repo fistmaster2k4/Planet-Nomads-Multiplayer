@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.68** |
-| Multiplayer client mod | **0.4.67** |
-| Dedicated server | **0.4.67** |
+| Multiplayer Manager | **0.1.69** |
+| Multiplayer client mod | **0.4.68** |
+| Dedicated server | **0.4.68** |
 
 ## Project status — Feature complete
 
@@ -30,7 +30,24 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
 
-## What's new in 0.4.67
+## What's new in 0.4.68
+
+### Server Stability & Production Backlog Management
+
+- Excessive unprocessed factory simulation backlogs are discarded during server shutdown to prevent prolonged startup delays.
+- Startup recovery handles historical production backlogs in existing world saves.
+- Previously committed inventories, machine configurations and saved production state are retained.
+- Production associated with discarded simulation time will not be recovered.
+
+### Multiplayer Manager 0.1.69
+
+Updated the bundled multiplayer client and dedicated server to 0.4.68, including the revised production backlog handling.
+
+**Manager 0.1.69 includes matching multiplayer client and dedicated server 0.4.68.**
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.68. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+
+## Previous release: 0.4.67
 
 ### Vehicle, Mining & Persistence Fixes
 
@@ -39,7 +56,9 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 - Fixed map and HUD markers reappearing for dismantled quest beacons ([Issue #122](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/122)).
 - Fixed consumed items, including journal tablets used directly from server-owned storage, reappearing after reconnecting.
 
-### Multiplayer Manager 0.1.68 — Factory processing and shutdown
+### Multiplayer Manager 0.1.68 — Factory processing and shutdown (historical)
+
+> The shutdown and deferred-backlog behaviour described below was superseded by 0.4.68 / Manager 0.1.69.
 
 When shutting down a server, the world clock pauses. If factory simulation work is still owed up to that paused time, the Manager presents an integrated choice: finish processing before shutdown, or preserve the outstanding work for the next startup. Ordinary queued manufacturing orders and machines blocked by full storage are not treated as a backlog. Neither choice cancels orders or discards resources. If work is deferred, the next startup displays a processing panel until initialisation finishes. Server logs record backlog detection, the administrator's choice and settlement progress, including the active factory domain. An incomplete assessment is distinguished from confirmed deferred work. Long startup delays are not claimed to be resolved by this update.
 
@@ -102,7 +121,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.68.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.69.
 
 ## What's new in 0.4.52
 
