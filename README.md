@@ -920,6 +920,7 @@ The Manager provides independent client and dedicated-server installation and up
 
 - [Installation instructions — manager or standalone client](docs/INSTALLATION.md)
 - [Sharing blueprints between Steam and GOG](docs/BLUEPRINTS.md)
+- [Share blueprints directly in multiplayer — no file transfers required](docs/BLUEPRINTS.md#share-blueprints-directly-in-multiplayer)
 - [Dedicated server and custom worlds](docs/SERVER.md)
 - [Manager controls](docs/MANAGER.md)
 - [Releases](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/releases)
