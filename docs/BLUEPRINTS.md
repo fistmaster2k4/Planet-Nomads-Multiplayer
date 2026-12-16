@@ -116,6 +116,19 @@ Steam Workshop publishing is not required; this recovery route works with local 
 
 A rejected world operation is different from a lost connection: 0.4.68 displays a not-saved notification without deliberately disconnecting the player. A rejected operation has not been committed to the server; do not assume that its local result will survive reconnecting.
 
+## Share blueprints directly in multiplayer
+
+Players connected to the same server can share construction blueprints using the existing Replicator, without exchanging files or using Steam Workshop.
+
+1. Player A selects a blueprint from their local Replicator library and prints the construction in the shared world.
+2. Wait for the printed construction to finish registering with the server.
+3. Player B uses their own Replicator to capture/export the completed construction as a new local blueprint.
+4. The captured design is now available in Player B's local blueprint library for future printing, including after leaving the server.
+
+This method works between Steam and GOG players using matching multiplayer versions and compatible blocks. Normal printing material costs apply in Survival and Free Roam, but an administrator can use the **ADMIN** tab of the Replicator to print the original construction for free. Player B does not need administrator permissions to capture it.
+
+Server owners can even create a community blueprint showroom where visiting players capture and take home their favourite vehicle and building designs. No server-side blueprint library, Workshop subscription or manual file transfer is required.
+
 ## Local blueprint directory
 
 Paste this path into Windows File Explorer:
