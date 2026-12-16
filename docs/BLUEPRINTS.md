@@ -120,7 +120,7 @@ A rejected world operation is different from a lost connection: 0.4.68 displays 
 
 Players connected to the same server can share construction blueprints using the existing Replicator, without exchanging files or using Steam Workshop.
 
-1. Player A selects a blueprint from their local Replicator library and prints the construction in the shared world.
+1. Player A selects a blueprint from their local or Steam Replicator library and prints the construction in the shared world.
 2. Wait for the printed construction to finish registering with the server.
 3. Player B uses their own Replicator to capture/export the completed construction as a new local blueprint.
 4. The captured design is now available in Player B's local blueprint library for future printing, including after leaving the server.
