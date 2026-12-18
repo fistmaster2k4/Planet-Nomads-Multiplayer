@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.69** |
-| Multiplayer client mod | **0.4.68** |
-| Dedicated server | **0.4.68** |
+| Multiplayer Manager | **0.1.70** |
+| Multiplayer client mod | **0.4.69** |
+| Dedicated server | **0.4.69** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,27 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.69
+
+### Discovery Markers & Alien Recipe Unlocks
+
+- **Persistent discovery markers:** Monument and alien wreck discoveries now survive server restarts.
+- **Alien recipe unlocks:** Restores crafting recipes earned through completed alien quests after joining or restarting, including Virus Extract.
+- **Beacon removal preserved:** Dismantled beacons stay removed.
+- **No duplicate rewards:** Restoring recipe unlocks does not award quest items again.
+
+> **Existing saves:** Previously unsaved marker discoveries may need to be rediscovered.
+
+Thanks to **Cuddly-Robot** for reporting these issues and supplying an affected server backup ([Issue #126](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/126)).
+
+### Multiplayer Manager 0.1.70
+
+Updated the bundled multiplayer client and dedicated server to **0.4.69**, including the discovery marker and alien recipe unlock fixes above.
+
+**Manager 0.1.70 includes matching multiplayer client and dedicated server 0.4.69.**
+
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 ## What's new in 0.4.68
 
@@ -121,7 +142,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.69.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.70.
 
 ## What's new in 0.4.52
 
@@ -903,7 +924,7 @@ The Manager provides independent client and dedicated-server installation and up
 - Custom world loading from the dedicated server.
 - Persistent player identity and configured server administrator recognition.
 - Protected underwater and high-altitude interiors using existing construction blocks, with enclosed cockpit water exclusion and vehicle environmental corrections.
-- Shared persistent radar mapping and a single shared custom map waypoint, with individual quest POI discoveries.
+- Shared persistent radar mapping and a single shared custom map waypoint, with persistent monument and alien wreck discoveries.
 - Administrator-only Go Away Gun for freezing, unfreezing and permanently removing complete constructions.
 - Admin Replicator for free, fully welded blueprint placement in Survival and Free Roam, with an in-game Admin Mode toggle.
 - Admin Tablet for in-game player moderation and safe player-to-player teleportation.
