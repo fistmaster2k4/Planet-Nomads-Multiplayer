@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.70** |
-| Multiplayer client mod | **0.4.69** |
-| Dedicated server | **0.4.69** |
+| Multiplayer Manager | **0.1.71** |
+| Multiplayer client mod | **0.4.70** |
+| Dedicated server | **0.4.70** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,21 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.70
+
+### Pylon Quest Progression
+
+- Fixed pylons activating and quest progress advancing before an override matrix was installed.
+- The server confirms each matrix insertion and shares progress with all players. Each pylon counts once.
+- Corrected phantom progress in affected saves to reflect the matrices actually installed.
+- Progress persists across server restarts and is available to players joining later.
+
+See [Issue #129](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/129).
+
+### Multiplayer Manager 0.1.71
+
+Manager 0.1.71 includes matching multiplayer client and dedicated server **0.4.70**. Update both components together and back up the world before updating.
 
 ## What's new in 0.4.69
 
@@ -142,7 +157,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.70.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.71.
 
 ## What's new in 0.4.52
 
