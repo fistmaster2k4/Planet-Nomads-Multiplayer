@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.74** |
-| Multiplayer client mod | **0.4.73** |
-| Dedicated server | **0.4.73** |
+| Multiplayer Manager | **0.1.75** |
+| Multiplayer client mod | **0.4.74** |
+| Dedicated server | **0.4.74** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,20 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.74
+
+### Monolith Virus Choice Fix
+
+- Fixed the virus being marked as uploaded to the Monolith without a player choosing to install it.
+- Upload now requires a confirmed insertion of the correct item.
+- A confirmed upload persists across server restarts and is restored for joining players without awarding quest items again.
+
+**Existing saves:** Completed endings are left unchanged because legitimate completions cannot be reliably distinguished from those affected by the bug.
+
+### Multiplayer Manager 0.1.75
+
+Manager 0.1.75 includes matching multiplayer client and dedicated server **0.4.74**. Update both components together and back up the world before updating.
 
 ## What's new in 0.4.73
 
@@ -180,7 +194,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.74.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.75.
 
 ## What's new in 0.4.52
 
