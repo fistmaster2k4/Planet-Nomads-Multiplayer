@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.73** |
-| Multiplayer client mod | **0.4.72** |
-| Dedicated server | **0.4.72** |
+| Multiplayer Manager | **0.1.74** |
+| Multiplayer client mod | **0.4.73** |
+| Dedicated server | **0.4.73** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,18 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.73
+
+### Pylon Quest Progression
+
+- Fixed override matrices being saved in pylons without updating shared quest progress.
+- Matrix insertion now updates progress through the existing shared container system.
+- Matrices already installed in pylons are recounted when the server restarts.
+
+### Multiplayer Manager 0.1.74
+
+Manager 0.1.74 includes matching multiplayer client and dedicated server **0.4.73**. Update both components together and back up the world before updating.
 
 ## What's new in 0.4.72
 
@@ -168,7 +180,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.73.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.74.
 
 ## What's new in 0.4.52
 
