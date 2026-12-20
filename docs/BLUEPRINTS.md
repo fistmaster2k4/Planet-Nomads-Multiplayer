@@ -11,7 +11,7 @@ Planet Nomads can export construction blueprints locally through the **Replicato
 
 ## Printing blueprints in multiplayer — 0.4.91
 
-With matching multiplayer client and dedicated server **0.4.93**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
+With matching multiplayer client and dedicated server **0.4.94**, the game's native Replicator registers printed constructions with the dedicated server, including blueprints saved locally and those obtained from Steam Workshop.
 
 Standard and Admin Replicator printing now accept valid empty production properties, fixing blueprint placement failures affecting production machinery ([Issue #110](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/110)). Copied manufacturing queues and production progress are still cleared where required. Failed build attempts display one warning each, with duplicate callbacks suppressed and detailed diagnostic logging retained.
 
@@ -28,7 +28,7 @@ In Creative mode, the fix introduced in 0.4.21 corrects missing infinite fuel in
 
 Indoor lights and illuminated pylons now retain their selected colours when blueprints are printed. Physics restoration for connected vehicle assemblies has also been improved when rejoining a world.
 
-**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.94**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
+**Steam Workshop access:** If launching the Steam version through **Multiplayer Manager 0.1.95**, use **PLAY GAME**. It launches through Steam so that the game's native Steam integration and Workshop library are available. The Manager launches GOG installations directly through the game executable.
 
 Steam Workshop access is not needed to use locally shared blueprint folders.
 
@@ -86,7 +86,7 @@ Corrected excess material refunds and reduced stuttering when unwelding machiner
 
 ## World renewal — Manager 0.1.66
 
-Server owners can restore a world to its first-launch recovery copy through **SERVER → RENEW WORLD** while the server is shut down. Constructions and subsequent gameplay progress are reset. Locally exported Replicator blueprints remain available, as do client-side preferences. See [server world renewal](SERVER.md#renew-world). World renewal remains available in Manager 0.1.94.
+Server owners can restore a world to its first-launch recovery copy through **SERVER → RENEW WORLD** while the server is shut down. Constructions and subsequent gameplay progress are reset. Locally exported Replicator blueprints remain available, as do client-side preferences. See [server world renewal](SERVER.md#renew-world). World renewal remains available in Manager 0.1.95.
 
 ## Industrial-scale performance — 0.4.66
 
@@ -171,6 +171,6 @@ Keep the original numbered folder name and files intact. If a folder with the sa
 
 Our Multiplayer Rover was created and tested on GOG, then published to Steam Workshop using the Steam version's Replicator. Its local exported blueprint includes the **undriven rounded cockpit (block 30004)** as well as the standard driven cockpit.
 
-**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.93**. A stock game may not recognise custom blocks. Since 0.4.17, a passenger cockpit can control the vehicle when the driver's cockpit is unoccupied. The driver takes exclusive control on entry, with control returning to a seated passenger on exit. Version 0.4.20 introduced improved first- and third-person passenger presentation without changing these control rules. Steam Workshop access is not required to share the local files.
+**Custom multiplayer blocks require the matching multiplayer client mod.** For the Multiplayer Rover on the current release, use matching multiplayer client and server **0.4.94**. A stock game may not recognise custom blocks. Since 0.4.17, a passenger cockpit can control the vehicle when the driver's cockpit is unoccupied. The driver takes exclusive control on entry, with control returning to a seated passenger on exit. Version 0.4.20 introduced improved first- and third-person passenger presentation without changing these control rules. Steam Workshop access is not required to share the local files.
 
 This describes the native local blueprint format. For manual imports, check the blueprint appears in the receiving game's Replicator before relying on it.
