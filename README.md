@@ -1,4 +1,6 @@
-![Two players together in Planet Nomads](docs/images/planet-nomads-multiplayer.jpg)
+<p align="center">
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/ac66f624-0773-417e-9329-252330513675" />
+</p>
 
 # Planet Nomads Multiplayer
 
