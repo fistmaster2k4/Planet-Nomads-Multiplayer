@@ -14,9 +14,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.92** |
-| Multiplayer client mod | **0.4.91** |
-| Dedicated server | **0.4.91** |
+| Multiplayer Manager | **0.1.94** |
+| Multiplayer client mod | **0.4.93** |
+| Dedicated server | **0.4.93** |
 
 ## Project status — Feature complete
 
@@ -31,6 +31,22 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.93
+
+### Player suit customisation
+
+- Choose a suit colour with RGB sliders in the multiplayer menu’s **Player** tab and see a live preview before joining.
+- Your colour is saved with your player profile and shared with other players. It is retained when changing suits.
+- The Player tab also contains your player name; connection settings remain on the **Connection** tab.
+
+### Remote player audio
+
+- Hear nearby players using their tools. Sounds come from the other player’s position and fade with distance.
+
+### Multiplayer Manager 0.1.94
+
+Manager 0.1.94 includes matching multiplayer client and dedicated server **0.4.93**. Update both components together and back up the world before updating.
 
 ## What's new in 0.4.91
 
@@ -220,7 +236,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.92.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.94.
 
 ## What's new in 0.4.52
 
