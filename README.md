@@ -12,9 +12,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.75** |
-| Multiplayer client mod | **0.4.74** |
-| Dedicated server | **0.4.74** |
+| Multiplayer Manager | **0.1.92** |
+| Multiplayer client mod | **0.4.91** |
+| Dedicated server | **0.4.91** |
 
 ## Project status — Feature complete
 
@@ -29,6 +29,30 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.91
+
+### Complete the story together
+
+The mothership finale is available in multiplayer. Travel alone or bring a party to experience the story and its endings together.
+
+- Players can enter the alien teleporter together. When one player activates it, everyone aboard travels to the mothership.
+- Explore the mothership, make your choice and experience the ending and credits together.
+- Mothership quest updates are limited to visiting players; those remaining on the planet are unaffected.
+- After the credits, players return to the planet with their inventory, equipped weapons and suit upgrades intact. Only Maynard’s key is removed.
+- Mothership quests and journal tasks reset after the visit, allowing players to return and experience the alternative ending.
+
+### Fixes
+
+- Fixed the replicator failing to deduct required construction materials from cargo containers before building.
+- Fixed components placed with the mover tool appearing underground while waiting for the server.
+- Corrected Monolith shield and beam state restoration before and after a confirmed virus upload.
+
+**Existing saves:** An accidental virus completion already saved by an older build requires a pre-virus backup.
+
+### Multiplayer Manager 0.1.92
+
+Manager 0.1.92 includes matching multiplayer client and dedicated server **0.4.91**. Update both components together and back up the world before updating.
 
 ## What's new in 0.4.74
 
@@ -194,7 +218,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.75.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.92.
 
 ## What's new in 0.4.52
 
