@@ -1,8 +1,22 @@
-# Multiplayer Manager 0.1.92
+# Multiplayer Manager 0.1.94
 
 **Compatibility: Planet Nomads Multiplayer supports vanilla Planet Nomads 1.0.7.2 only (Steam or GOG). Wand and imported custom blueprints that overwrite existing block IDs are not supported.**
 
-## What's new in 0.1.92
+## What's new in 0.1.94
+
+Bundled multiplayer client and dedicated server updated to **0.4.93**.
+
+### Player suit customisation
+
+- Choose a suit colour with RGB sliders in the multiplayer menu’s **Player** tab and see a live preview before joining.
+- Your colour is saved with your player profile and shared with other players. It is retained when changing suits.
+- The Player tab also contains your player name; connection settings remain on the **Connection** tab.
+
+### Remote player audio
+
+- Hear nearby players using their tools. Sounds come from the other player’s position and fade with distance.
+
+## Previous release: 0.1.92
 
 Bundled multiplayer client and dedicated server updated to **0.4.91**.
 
@@ -78,9 +92,9 @@ Choose **INSTALL CLIENT** for the Planet Nomads game folder or **INSTALL SERVER*
 
 The manager detects each installed component separately. **UPDATE CLIENT** and **UPDATE SERVER** appear when the packaged version or managed payload requires updating. It also recognises files changed or upgraded outside the Manager. Installing or updating one component leaves the other unchanged.
 
-Manager 0.1.92 bundles matching multiplayer client and dedicated server **0.4.91**. Update both components together. Existing 0.4.x worlds can be retained; back them up before updating. Use **UPDATE CLIENT** and **UPDATE SERVER** together.
+Manager 0.1.94 bundles matching multiplayer client and dedicated server **0.4.93**. Update both components together. Existing 0.4.x worlds can be retained; back them up before updating. Use **UPDATE CLIENT** and **UPDATE SERVER** together.
 
-> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.91. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
+> **Upgrading:** Existing 0.4.x multiplayer worlds can be retained when updating to 0.4.93. No world reset or server reinstallation is required. Back up the entire world folder and update both client and server. Multiplayer worlds from before 0.4.0 remain incompatible; those require a fresh world.
 
 If managed files were modified outside the Manager, an update asks for confirmation and preserves copies of those files before replacing them. Declining leaves the installation unchanged.
 
@@ -201,7 +215,7 @@ World saves and databases are not included.
 - Fixed map and HUD markers reappearing for dismantled quest beacons ([Issue #122](https://github.com/fistmaster2k4/Planet-Nomads-Multiplayer/issues/122)).
 - Fixed consumed items, including journal tablets used directly from server-owned storage, reappearing after reconnecting.
 
-See [the previous 0.4.67 release](../README.md#previous-release-0467) and [the latest 0.4.91 update](../README.md#whats-new-in-0491).
+See [the previous 0.4.67 release](../README.md#previous-release-0467) and [the latest 0.4.93 update](../README.md#whats-new-in-0493).
 
 ### Previous: multiplayer client/server 0.4.66 bundled improvements — Industrial-Scale Performance
 
