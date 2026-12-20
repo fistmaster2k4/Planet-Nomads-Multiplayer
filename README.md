@@ -46,6 +46,9 @@ Manager 0.1.95 includes matching multiplayer client and dedicated server **0.4.9
 ## What's new in 0.4.93
 
 ### Player suit customisation
+<p aling="center"
+<img width="988" height="744" alt="Screenshot 2026-12-20 150534" src="https://github.com/user-attachments/assets/4ee8c7dc-d60d-40f4-bc06-cd111e487b24" />
+</p>
 
 - Choose a suit colour with RGB sliders in the multiplayer menu’s **Player** tab and see a live preview before joining.
 - Your colour is saved with your player profile and shared with other players. It is retained when changing suits.
