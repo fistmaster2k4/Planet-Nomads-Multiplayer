@@ -37,11 +37,18 @@ Thank you to everyone who has downloaded, played, tested and reported issues alo
 ### Large Storage Container (Filtered)
 
 The new **Large Storage Container (Filtered)** uses the existing large container's capacity and conveyor connections. Inspect it directly to configure up to five accepted item types using the filter row above its inventory.
+<p align="center">
+<img width="525" height="822" alt="image" src="https://github.com/user-attachments/assets/6975fdd7-d3bc-4b50-b38d-aa14cac56c1b" />
+</p>
 
 - **Left-click** a filter slot to choose an item, or drag and drop an item onto the slot.
 - **Right-click** a populated filter slot to clear it.
 - With no filters set, the container accepts all items. With one or more filters set, it accepts only the selected types.
 - Changing filters leaves existing contents available for withdrawal; new deposits must match the current selection.
+<p align="center">
+  <img width="1156" height="665" alt="image" src="https://github.com/user-attachments/assets/0612982e-428c-4dcb-be29-55601c237cae" />
+</p>
+
 
 Filter settings are shared and saved by the server. The network inventory displays stored items; filters are configured by inspecting the container directly.
 
