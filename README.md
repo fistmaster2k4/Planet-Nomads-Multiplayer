@@ -14,9 +14,9 @@ Play the original Planet Nomads with a multiplayer client mod, a dedicated serve
 
 | Component | Version |
 | --- | --- |
-| Multiplayer Manager | **0.1.96** |
-| Multiplayer client mod | **0.4.95** |
-| Dedicated server | **0.4.95** |
+| Multiplayer Manager | **0.1.100** |
+| Multiplayer client mod | **0.4.99** |
+| Dedicated server | **0.4.99** |
 
 ## Project status — Feature complete
 
@@ -31,6 +31,27 @@ Feature complete does not mean bug free, nor does it mean development has been a
 Thank you to everyone who has downloaded, played, tested and reported issues along the way, with special thanks to **Cuddly-Robot** for independent multiplayer testing and detailed feedback.
 
 **The foundations are in place. Grab some friends, build something ridiculous and enjoy being a Nomad again!**
+
+## What's new in 0.4.99
+
+### Large Storage Container (Filtered)
+
+The new **Large Storage Container (Filtered)** uses the existing large container's capacity and conveyor connections. Inspect it directly to configure up to five accepted item types using the filter row above its inventory.
+
+- **Left-click** a filter slot to choose an item, or drag and drop an item onto the slot.
+- **Right-click** a populated filter slot to clear it.
+- With no filters set, the container accepts all items. With one or more filters set, it accepts only the selected types.
+- Changing filters leaves existing contents available for withdrawal; new deposits must match the current selection.
+
+Filter settings are shared and saved by the server. The network inventory displays stored items; filters are configured by inspecting the container directly.
+
+### Go Away Gun
+
+Improved removal of complex constructions, including large electrical structures.
+
+### Multiplayer Manager 0.1.100
+
+Manager 0.1.100 includes matching multiplayer client and dedicated server **0.4.99**. Update both components together.
 
 ## What's new in 0.4.95
 
@@ -264,7 +285,7 @@ The **RENEW WORLD** button in the SERVER panel restores the selected world to it
 
 For an existing world without an original recovery copy, the first managed launch establishes its current state as the reset point; renewal cannot recreate an earlier state that was never saved.
 
-Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.96.
+Manager 0.1.66 was a Manager-only update bundled with multiplayer client and dedicated server **0.4.52**. World renewal remains available in 0.1.100.
 
 ## What's new in 0.4.52
 
